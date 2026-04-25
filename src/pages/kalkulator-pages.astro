@@ -1,0 +1,71 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import AdSlot from '~/components/AdSlot.astro';
+import FAQ from '~/components/FAQ.astro';
+import Icon from '~/components/Icon.astro';
+import SalaryCalculator from '~/islands/SalaryCalculator.tsx';
+import { SITE, TOOLS } from '~/site.config';
+import { softwareAppLd, breadcrumbLd } from '~/lib/seo';
+
+const tool = TOOLS.find((t) => t.slug === 'kalkulator-pages')!;
+const faqs = [
+  { q: 'Si llogaritet paga neto në Shqipëri në 2026?', a: 'Pas ligjit 29/2023: 0% deri 50.000 lek bruto, 13% mbi pjesën 50.001–60.000, dhe 23% për të ardhurat mbi 60.000. Mblidhen edhe sigurimet 11.2% të punëmarrësit.' },
+  { q: 'Sa janë sigurimet shoqërore?', a: 'Punëmarrësi paguan 9.5% sigurime shoqërore + 1.7% shëndetësore = <strong>11.2%</strong>. Punëdhënësi shton 15% + 1.7%.' },
+  { q: 'Si llogaritet paga në Kosovë?', a: 'Kontribut pensional 5% + tatim me shkallë: 0% deri 80€, 4% nga 80–250€, 8% nga 250–450€, 10% mbi 450€.' },
+  { q: 'A përfshihen bonuset?', a: 'Kalkulatori llogarit pagën bazë mujore. Për bonuset, shtoji në fushën e bruto për të parë efektin neto.' },
+];
+const howToLd = {
+  '@context':'https://schema.org','@type':'HowTo',
+  name:'Si të llogaritet paga neto nga bruto në Shqipëri',
+  step:[
+    {'@type':'HowToStep',name:'Zgjidh shtetin',text:'Shqipëri ose Kosovë.'},
+    {'@type':'HowToStep',name:'Zgjidh drejtimin',text:'Bruto → Neto ose Neto → Bruto.'},
+    {'@type':'HowToStep',name:'Shkruaj shumën',text:'Vendos pagën mujore.'},
+    {'@type':'HowToStep',name:'Shih rezultatin',text:'Paga, sigurimet, tatimi dhe kosto për punëdhënësin shfaqen menjëherë.'},
+  ],
+};
+---
+<BaseLayout title={tool.title} description={tool.description} jsonLd={[howToLd, softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
+  <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
+    <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Pagë' }]} />
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Kalkulator Pagash</h1>
+    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Bruto ↔ Neto për Shqipëri & Kosovë. Përditësuar 2026.</p>
+
+    <SalaryCalculator client:idle />
+
+    <AdSlot slot="2222222222" format="rect" />
+
+    <details class="mt-8 group rounded-2xl border border-[var(--color-line)] bg-white overflow-hidden">
+      <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-3 font-semibold text-[var(--color-ink)] hover:bg-[var(--color-line-soft)]/50">
+        <span class="flex items-center gap-2.5">
+          <Icon name="info" size={18} class="text-[var(--color-muted)]" />
+          Si funksionon kalkulatori
+        </span>
+        <span class="transition-transform group-open:rotate-180 text-[var(--color-muted)]">
+          <Icon name="chevron-down" size={18} />
+        </span>
+      </summary>
+      <div class="prose px-5 pb-5">
+        <h3>Tatimi mbi të ardhurat — Shqipëri (2026)</h3>
+        <ul>
+          <li>0–50.000 lek bruto: <strong>0%</strong></li>
+          <li>50.001–60.000 lek: <strong>13%</strong> mbi pjesën që tejkalon 50.000</li>
+          <li>Mbi 60.000 lek: <strong>23%</strong> mbi pjesën që tejkalon 60.000 + 13% × 25.000</li>
+        </ul>
+        <h3>Kontributet — Shqipëri</h3>
+        <ul>
+          <li>Punëmarrësi: 9.5% + 1.7% = <strong>11.2%</strong></li>
+          <li>Punëdhënësi: 15% + 1.7% = <strong>16.7%</strong></li>
+        </ul>
+        <h3>Kosovë</h3>
+        <ul>
+          <li>Pensioni: 5% + 5%</li>
+          <li>Tatimi: 0% &lt; 80€ · 4% 80–250€ · 8% 250–450€ · 10% &gt; 450€</li>
+        </ul>
+      </div>
+    </details>
+
+    <FAQ items={faqs} />
+  </div>
+</BaseLayout>

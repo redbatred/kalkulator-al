@@ -1,0 +1,13 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+---
+<BaseLayout title="Kontakt — Kalkulator.al" description="Na kontaktoni për sugjerime, gabime ose bashkëpunime.">
+  <div class="max-w-3xl mx-auto px-4 py-8 prose">
+    <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Kontakt' }]} />
+    <h1>Na kontaktoni</h1>
+    <p>Për sugjerime mjetesh të reja, raportim gabimesh ose bashkëpunime, na shkruaj në:</p>
+    <p><a href="mailto:info@kalkulator.al">info@kalkulator.al</a></p>
+    <p>Përpiqemi të përgjigjemi brenda 48 orësh.</p>
+  </div>
+</BaseLayout>

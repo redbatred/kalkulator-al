@@ -1,0 +1,27 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { SITE } from '~/site.config';
+---
+<BaseLayout title={`Politika e Privatësisë — ${SITE.name}`} description="Si trajton Kalkulator.al të dhënat tuaja.">
+  <div class="max-w-3xl mx-auto px-4 py-8 prose">
+    <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Privatësia' }]} />
+    <h1>Politika e Privatësisë</h1>
+    <p>E përditësuar: 25 prill 2026</p>
+
+    <h2>Të dhënat që mbledhim</h2>
+    <p>{SITE.name} nuk kërkon regjistrim dhe nuk mbledh të dhëna personale të identifikueshme. Të gjitha llogaritjet kryhen lokalisht në shfletuesin tuaj.</p>
+
+    <h2>Cookies dhe analitikë</h2>
+    <p>Përdorim Google Analytics (anonimizuar) për të kuptuar përdorimin e përgjithshëm të faqes. Mund të çaktivizoni cookies nga shfletuesi juaj.</p>
+
+    <h2>Reklama (Google AdSense)</h2>
+    <p>Faqja shfaq reklama nga Google AdSense. Google mund të përdorë cookies për personalizim. Lexoni më shumë në <a href="https://policies.google.com/technologies/ads" rel="nofollow" target="_blank">politikat e Google për reklamat</a>. Mund të menaxhoni preferencat tuaja te <a href="https://adssettings.google.com" rel="nofollow" target="_blank">Cilësimet e Reklamave</a>.</p>
+
+    <h2>Të drejtat tuaja (GDPR)</h2>
+    <p>Sipas GDPR-së, keni të drejtë të kërkoni informacion mbi të dhënat tuaja, fshirjen ose kufizimin e përpunimit. Na kontaktoni te <a href="/kontakt">faqja e kontaktit</a>.</p>
+
+    <h2>Ndryshime</h2>
+    <p>Mund të përditësojmë këtë politikë. Ndryshimet do të publikohen në këtë faqe.</p>
+  </div>
+</BaseLayout>

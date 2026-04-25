@@ -1,0 +1,52 @@
+---
+import { SITE, TOOLS } from '~/site.config';
+import Icon from './Icon.astro';
+const pathname = Astro.url.pathname;
+---
+<header class="bg-white/95 backdrop-blur border-b border-[var(--color-line)] sticky top-0 z-30 print:hidden">
+  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2.5 font-bold text-lg shrink-0" aria-label="Kreu i Kalkulator.al">
+      <span class="inline-grid place-items-center w-9 h-9 rounded-xl bg-[var(--color-brand)] text-white font-extrabold text-xl leading-none select-none">K</span>
+      <span class="tracking-tight">{SITE.shortName}<span class="text-[var(--color-brand)]">.al</span></span>
+    </a>
+
+    <!-- Desktop nav (md+): links shown inline -->
+    <nav class="hidden md:flex items-center gap-0.5" aria-label="Navigim kryesor">
+      {TOOLS.map((t) => (
+        <a
+          href={`/${t.slug}`}
+          class={`flex items-center gap-1.5 px-3 h-9 rounded-lg text-sm font-medium transition-colors hover:bg-[var(--color-line-soft)] ${pathname === '/' + t.slug ? 'text-[var(--color-ink)] bg-[var(--color-line-soft)]' : 'text-[var(--color-ink-soft)]'}`}
+        >
+          <Icon name={t.icon} size={14} />
+          <span>{t.nav}</span>
+        </a>
+      ))}
+    </nav>
+
+    <!-- Mobile nav: hamburger dropdown -->
+    <details class="relative group md:hidden">
+      <summary class="list-none cursor-pointer flex items-center gap-1.5 px-3 h-10 rounded-xl hover:bg-[var(--color-line-soft)] text-sm font-semibold select-none">
+        <Icon name="menu" size={18} />
+        <span>Mjete</span>
+      </summary>
+      <div class="absolute right-0 mt-2 w-72 max-w-[92vw] bg-white border border-[var(--color-line)] rounded-2xl shadow-lg p-2 z-40">
+        <a href="/" class={`flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[var(--color-line-soft)] text-sm ${pathname === '/' ? 'text-[var(--color-ink)] font-semibold' : 'text-[var(--color-ink-soft)]'}`}>
+          <Icon name="home" size={18} />
+          <span>Kreu</span>
+        </a>
+        <div class="my-1 h-px bg-[var(--color-line)]"></div>
+        {TOOLS.map((t) => (
+          <a href={`/${t.slug}`} class={`flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[var(--color-line-soft)] text-sm ${pathname === '/' + t.slug ? 'text-[var(--color-ink)] font-semibold' : 'text-[var(--color-ink-soft)]'}`}>
+            <span class="w-8 h-8 grid place-items-center rounded-lg bg-[var(--color-line-soft)] text-[var(--color-ink)]">
+              <Icon name={t.icon} size={16} />
+            </span>
+            <span>{t.short}</span>
+          </a>
+        ))}
+      </div>
+    </details>
+
+  </div>
+</header>

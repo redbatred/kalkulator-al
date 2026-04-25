@@ -1,0 +1,17 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { SITE } from '~/site.config';
+---
+<BaseLayout title={`Kushtet e Përdorimit — ${SITE.name}`} description="Kushtet e përdorimit të Kalkulator.al.">
+  <div class="max-w-3xl mx-auto px-4 py-8 prose">
+    <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Kushtet' }]} />
+    <h1>Kushtet e Përdorimit</h1>
+    <h2>Përdorim i lejuar</h2>
+    <p>{SITE.name} ofrohet "siç është", për qëllime informative. Mund të përdoret lirisht nga individë dhe biznese.</p>
+    <h2>Mohim përgjegjësie</h2>
+    <p>Rezultatet e kalkulatorëve janë <strong>tregues</strong>. Nuk zëvendësojnë këshillën profesionale (kontabël, juridike, mjekësore). {SITE.name} nuk merr përgjegjësi për vendime të bazuara vetëm në këto rezultate.</p>
+    <h2>Pronësia intelektuale</h2>
+    <p>I gjithë përmbajtja, dizajni dhe kodi i {SITE.name} janë pronë e ekipit dhe mbrohen nga ligji.</p>
+  </div>
+</BaseLayout>

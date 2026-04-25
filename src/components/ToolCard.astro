@@ -1,0 +1,19 @@
+---
+import type { Tool } from '~/site.config';
+import Icon from './Icon.astro';
+interface Props { tool: Tool; }
+const { tool } = Astro.props;
+---
+<a href={`/${tool.slug}`}
+   class="group flex items-center gap-4 rounded-2xl border border-[var(--color-line)] bg-white p-4 md:p-5 hover:border-[var(--color-ink)] hover:shadow-[0_4px_12px_rgba(15,23,42,0.06)] transition-all">
+  <div class="shrink-0 w-12 h-12 grid place-items-center rounded-xl bg-[var(--color-line-soft)] text-[var(--color-ink)] group-hover:bg-[var(--color-ink)] group-hover:text-white transition-colors">
+    <Icon name={tool.icon} size={22} stroke={1.75} />
+  </div>
+  <div class="flex-1 min-w-0">
+    <div class="font-semibold text-base text-[var(--color-ink)] truncate">{tool.short}</div>
+    <p class="text-sm text-[var(--color-ink-soft)] leading-snug line-clamp-2 mt-0.5">{tool.description}</p>
+  </div>
+  <span class="shrink-0 text-[var(--color-muted)] group-hover:text-[var(--color-ink)] transition-colors">
+    <Icon name="arrow-right" size={20} />
+  </span>
+</a>

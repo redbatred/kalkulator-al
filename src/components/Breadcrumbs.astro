@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+interface CrumbItem { label: string; href?: string; }
+interface Props { items: CrumbItem[]; }
+const { items } = Astro.props;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: c.href ? new URL(c.href, Astro.site).toString() : undefined,
+  })),
+};
+---
+<nav aria-label="Breadcrumb" class="text-sm text-[var(--color-muted)] mb-4">
+  <ol class="flex flex-wrap items-center gap-1">
+    {items.map((c, i) => (
+      <li class="flex items-center gap-1">
+        {c.href && i < items.length - 1
+          ? <a href={c.href} class="hover:text-[var(--color-ink)]">{c.label}</a>
+          : <span class="text-[var(--color-ink)] font-medium">{c.label}</span>}
+        {i < items.length - 1 && <Icon name="chevron-right" size={14} class="text-[var(--color-muted)]" />}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />

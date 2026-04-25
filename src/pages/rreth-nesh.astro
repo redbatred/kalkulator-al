@@ -1,0 +1,21 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { SITE } from '~/site.config';
+---
+<BaseLayout title={`Rreth Nesh — ${SITE.name}`} description="Mësoni më shumë rreth Kalkulator.al, misionit tonë dhe ekipit.">
+  <div class="max-w-3xl mx-auto px-4 py-8 prose">
+    <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Rreth Nesh' }]} />
+    <h1>Rreth {SITE.name}</h1>
+    <p><strong>{SITE.name}</strong> është një projekt i pavarur që ofron kalkulatorë online falas në gjuhën shqipe. Misioni ynë është thjeshtimi i llogaritjeve të përditshme — financiare, shëndetësore dhe administrative — për përdoruesit në Shqipëri, Kosovë dhe diasporën shqiptare.</p>
+    <h2>Çfarë na bën të ndryshëm</h2>
+    <ul>
+      <li><strong>Falas dhe pa regjistrim</strong> — të gjithë mjetet janë publike.</li>
+      <li><strong>Privatësi e plotë</strong> — asnjë e dhënë nuk ruhet apo dërgohet në server.</li>
+      <li><strong>Përditësuar</strong> — formulat reflektojnë legjislacionin më të fundit.</li>
+      <li><strong>I shpejtë</strong> — faqe statike e optimizuar për Core Web Vitals.</li>
+    </ul>
+    <h2>Kontakto</h2>
+    <p>Për sugjerime, gabime ose bashkëpunime: <a href="/kontakt">faqja e kontaktit</a>.</p>
+  </div>
+</BaseLayout>

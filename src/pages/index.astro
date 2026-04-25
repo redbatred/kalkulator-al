@@ -1,0 +1,66 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import ToolCard from '~/components/ToolCard.astro';
+import AdSlot from '~/components/AdSlot.astro';
+import FAQ from '~/components/FAQ.astro';
+import Icon from '~/components/Icon.astro';
+import { SITE, TOOLS } from '~/site.config';
+
+const orgLd = { '@context':'https://schema.org', '@type':'Organization', name:SITE.name, url:SITE.url, logo:SITE.url+'/favicon.svg' };
+const itemListLd = { '@context':'https://schema.org', '@type':'ItemList', itemListElement: TOOLS.map((t,i)=>({'@type':'ListItem',position:i+1,url:SITE.url+'/'+t.slug,name:t.short})) };
+
+const faqs = [
+  { q: 'A janë kalkulatorët falas?', a: 'Po, të gjithë janë 100% falas dhe nuk kërkojnë regjistrim.' },
+  { q: 'A ruhen të dhënat e mia?', a: 'Jo. Llogaritjet bëhen në shfletuesin tënd; asgjë nuk dërgohet në serverat tanë.' },
+  { q: 'A janë të sakta për Shqipërinë dhe Kosovën?', a: 'Po. Formulat ndjekin kuadrin ligjor në fuqi: Ligjin 29/2023 për Shqipërinë dhe normat aktuale për Kosovën.' },
+];
+
+const features = [
+  { icon: 'zap', t: 'Shumë i shpejtë', d: 'Hapet brenda sekondave edhe me 3G.' },
+  { icon: 'shield', t: 'Privatësi e plotë', d: 'Asnjë e dhënë nuk lë pajisjen.' },
+  { icon: 'calendar', t: 'Përditësuar 2026', d: 'Sipas legjislacionit më të ri.' },
+];
+---
+<BaseLayout title={`${SITE.name} — Kalkulatorë Online Falas në Shqip`} description={SITE.description} jsonLd={[orgLd, itemListLd]}>
+  <!-- Hero -->
+  <section class="px-4 pt-10 md:pt-16 pb-8">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">
+        Kalkulatorë <span class="text-[var(--color-brand)]">në shqip</span>
+      </h1>
+      <p class="mt-4 text-base md:text-lg text-[var(--color-ink-soft)] max-w-xl mx-auto">
+        Pagë, TVSH, kredi, valuta, BMI — falas dhe pa regjistrim. Hap dhe llogarit.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tools list — single column on mobile, 2 columns on tablet+ -->
+  <section class="px-4 pb-10">
+    <div class="max-w-5xl mx-auto grid gap-3 md:grid-cols-2">
+      {TOOLS.map((t) => <ToolCard tool={t} />)}
+    </div>
+  </section>
+
+  <div class="max-w-3xl mx-auto px-4">
+    <AdSlot slot="1111111111" format="auto" />
+  </div>
+
+  <!-- Why -->
+  <section class="px-4 py-12">
+    <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-3">
+      {features.map((b) => (
+        <div class="rounded-2xl bg-[var(--color-line-soft)] p-5 md:p-6">
+          <div class="w-10 h-10 grid place-items-center rounded-xl bg-white text-[var(--color-ink)] mb-3">
+            <Icon name={b.icon} size={20} />
+          </div>
+          <div class="font-bold text-base text-[var(--color-ink)]">{b.t}</div>
+          <p class="text-[var(--color-ink-soft)] text-sm mt-1 leading-relaxed">{b.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-3xl mx-auto px-4">
+    <FAQ items={faqs} />
+  </section>
+</BaseLayout>

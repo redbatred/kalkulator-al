@@ -1,0 +1,49 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import AdSlot from '~/components/AdSlot.astro';
+import FAQ from '~/components/FAQ.astro';
+import Icon from '~/components/Icon.astro';
+import CurrencyConverter from '~/islands/CurrencyConverter.tsx';
+import { SITE, TOOLS } from '~/site.config';
+import { softwareAppLd, breadcrumbLd } from '~/lib/seo';
+
+const tool = TOOLS.find((t) => t.slug === 'konvertues-valutash')!;
+const faqs = [
+  { q: 'Nga vjen kursi?', a: 'API publik me të dhëna ditore të bankave qendrore. Pa internet, përdoret kursi i fundit i ruajtur.' },
+  { q: 'A është kursi zyrtar?', a: 'Kursi tregtar (mes-tregu). Bankat shtojnë margjinë rreth ±1–2%.' },
+  { q: 'Cilat valuta?', a: 'EUR, ALL, USD, GBP, CHF, TRY, MKD, RSD.' },
+];
+---
+<BaseLayout title={tool.title} description={tool.description} jsonLd={[softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
+  <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
+    <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Valuta' }]} />
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Konvertues Valutash</h1>
+    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">LEK · EUR · USD · GBP · CHF · TRY · MKD · RSD</p>
+
+    <CurrencyConverter client:visible />
+
+    <AdSlot slot="5555555555" format="rect" />
+
+    <details class="mt-8 group rounded-2xl border border-[var(--color-line)] bg-white overflow-hidden">
+      <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-3 font-semibold text-[var(--color-ink)] hover:bg-[var(--color-line-soft)]/50">
+        <span class="flex items-center gap-2.5">
+          <Icon name="info" size={18} class="text-[var(--color-muted)]" />
+          Këshilla për këmbim valute
+        </span>
+        <span class="transition-transform group-open:rotate-180 text-[var(--color-muted)]">
+          <Icon name="chevron-down" size={18} />
+        </span>
+      </summary>
+      <div class="prose px-5 pb-5">
+        <ul>
+          <li>Kontrollo kursin tek <a href="https://www.bankofalbania.org" rel="nofollow noopener" target="_blank">Banka e Shqipërisë</a>.</li>
+          <li>Këmbyesit privatë në Tiranë zakonisht ofrojnë kurs më të mirë se bankat.</li>
+          <li>Shmang këmbimin në aeroport — diferenca mund të jetë mbi 3%.</li>
+        </ul>
+      </div>
+    </details>
+
+    <FAQ items={faqs} />
+  </div>
+</BaseLayout>

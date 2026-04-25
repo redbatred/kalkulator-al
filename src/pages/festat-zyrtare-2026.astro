@@ -1,0 +1,86 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import AdSlot from '~/components/AdSlot.astro';
+import { TOOLS } from '~/site.config';
+
+const tool = TOOLS.find((t) => t.slug === 'festat-zyrtare-2026')!;
+
+type H = { date: string; day: string; name: string; country: 'AL' | 'XK' | 'AL+XK' };
+const holidays: H[] = [
+  { date: '2026-01-01', day: 'E enjte',   name: 'Viti i Ri', country: 'AL+XK' },
+  { date: '2026-01-02', day: 'E premte',  name: 'Festa e Vitit të Ri (dita 2)', country: 'AL' },
+  { date: '2026-01-06', day: 'E martë',   name: 'Epifania (Krishtlindjet ortodokse — Kosovë)', country: 'XK' },
+  { date: '2026-02-17', day: 'E martë',   name: 'Pavarësia e Kosovës', country: 'XK' },
+  { date: '2026-03-14', day: 'E shtunë',  name: 'Dita e Verës', country: 'AL' },
+  { date: '2026-03-20', day: 'E premte',  name: 'Bajrami i Madh (Fitër Bajram)*', country: 'AL+XK' },
+  { date: '2026-03-22', day: 'E diel',    name: 'Dita e Sulltan Nevruzit', country: 'AL' },
+  { date: '2026-04-05', day: 'E diel',    name: 'Pashkët Katolike', country: 'AL+XK' },
+  { date: '2026-04-12', day: 'E diel',    name: 'Pashkët Ortodokse', country: 'AL+XK' },
+  { date: '2026-05-01', day: 'E premte',  name: 'Dita Ndërkombëtare e Punëtorëve', country: 'AL+XK' },
+  { date: '2026-05-09', day: 'E shtunë',  name: 'Dita e Evropës', country: 'XK' },
+  { date: '2026-05-27', day: 'E mërkurë', name: 'Kurban Bajram*', country: 'AL+XK' },
+  { date: '2026-06-12', day: 'E premte',  name: 'Dita e Paqes (Kosovë)', country: 'XK' },
+  { date: '2026-09-05', day: 'E shtunë',  name: 'Dita e Shenjtërimit të Nënë Terezës', country: 'AL' },
+  { date: '2026-11-22', day: 'E diel',    name: 'Dita e Alfabetit', country: 'AL' },
+  { date: '2026-11-28', day: 'E shtunë',  name: 'Dita e Pavarësisë (Shqipëri)', country: 'AL' },
+  { date: '2026-11-29', day: 'E diel',    name: 'Dita e Çlirimit (Shqipëri)', country: 'AL' },
+  { date: '2026-12-08', day: 'E martë',   name: 'Dita Kombëtare e Rinisë', country: 'AL' },
+  { date: '2026-12-25', day: 'E premte',  name: 'Krishtlindjet', country: 'AL+XK' },
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Festat zyrtare 2026 në Shqipëri dhe Kosovë',
+  itemListElement: holidays.map((h, i) => ({
+    '@type': 'ListItem', position: i + 1, name: `${h.date} — ${h.name}`,
+  })),
+};
+
+const fmtDate = (d: string) =>
+  new Date(d).toLocaleDateString('sq-AL', { day: '2-digit', month: 'long', year: 'numeric' });
+---
+<BaseLayout title={tool.title} description={tool.description} jsonLd={ld}>
+  <div class="max-w-3xl mx-auto px-4 py-8">
+    <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Festat 2026' }]} />
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Festat Zyrtare 2026 — Shqipëri & Kosovë</h1>
+    <p class="text-lg text-gray-600 mb-6">{tool.description}</p>
+
+    <div class="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 text-left">
+          <tr>
+            <th class="p-3">Data</th>
+            <th class="p-3">Dita</th>
+            <th class="p-3">Festa</th>
+            <th class="p-3">Shteti</th>
+          </tr>
+        </thead>
+        <tbody>
+          {holidays.map((h) => (
+            <tr class="border-t border-gray-100">
+              <td class="p-3 font-semibold whitespace-nowrap">{fmtDate(h.date)}</td>
+              <td class="p-3 text-gray-600">{h.day}</td>
+              <td class="p-3">{h.name}</td>
+              <td class="p-3">
+                <span class="text-xs px-2 py-1 rounded-full bg-gray-100">{h.country}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-3 text-xs text-gray-500">* Datat e festave fetare myslimane (Bajrami) mund të ndryshojnë me 1 ditë sipas vëzhgimit të Hënës.</p>
+
+    <AdSlot slot="7777777777" format="auto" />
+
+    <article class="prose mt-10">
+      <h2>Pushimet zyrtare në Shqipëri</h2>
+      <p>Sipas Kodit të Punës dhe vendimeve përkatëse të Këshillit të Ministrave, ditët e festave kombëtare në Shqipëri janë ditë pushimi me pagesë. Kur festa bie të dielën, dita pasardhëse (e hëna) është gjithashtu pushim.</p>
+      <h2>Festat në Kosovë</h2>
+      <p>Republika e Kosovës ka festat e saj specifike, duke përfshirë Pavarësinë (17 shkurt) dhe Ditën e Paqes (12 qershor).</p>
+    </article>
+  </div>
+</BaseLayout>

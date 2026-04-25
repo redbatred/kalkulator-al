@@ -1,0 +1,28 @@
+---
+import { ICONS } from '~/lib/icons';
+interface Props {
+  name: keyof typeof ICONS | string;
+  size?: number;
+  class?: string;
+  stroke?: number;
+  'aria-label'?: string;
+}
+const { name, size = 20, class: className = '', stroke = 1.75, 'aria-label': ariaLabel } = Astro.props;
+const inner = ICONS[name as string] ?? '';
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={stroke}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden={ariaLabel ? undefined : 'true'}
+  aria-label={ariaLabel}
+  role={ariaLabel ? 'img' : undefined}
+  set:html={inner}
+/>

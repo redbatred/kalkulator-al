@@ -1,0 +1,50 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import AdSlot from '~/components/AdSlot.astro';
+import FAQ from '~/components/FAQ.astro';
+import Icon from '~/components/Icon.astro';
+import LoanCalculator from '~/islands/LoanCalculator.tsx';
+import { SITE, TOOLS } from '~/site.config';
+import { softwareAppLd, breadcrumbLd } from '~/lib/seo';
+
+const tool = TOOLS.find((t) => t.slug === 'kalkulator-kredie')!;
+const faqs = [
+  { q: 'Si llogaritet kësti?', a: 'Formula standarde e amortizimit: <em>P × r / (1 − (1+r)<sup>−n</sup>)</em>, ku P=principali, r=interesi mujor (vjetori/12), n=muajt.' },
+  { q: 'Cila është norma tipike në Shqipëri?', a: 'Konsumatore: 7–12%. Hipotekare në Lek: 5–8%. Në Euro: 4–6%.' },
+  { q: 'A përfshihen komisionet?', a: 'Jo. Kalkulatori jep këstin bazë (principal + interes). Bankat shtojnë komision disbursimi (0.5–1%) dhe sigurim jete.' },
+];
+---
+<BaseLayout title={tool.title} description={tool.description} jsonLd={[softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
+  <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
+    <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Kredi' }]} />
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Kalkulator Kredie</h1>
+    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Kësti mujor & tabela e amortizimit. Lek ose Euro.</p>
+
+    <LoanCalculator client:idle />
+
+    <AdSlot slot="4444444444" format="rect" />
+
+    <details class="mt-8 group rounded-2xl border border-[var(--color-line)] bg-white overflow-hidden">
+      <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-3 font-semibold text-[var(--color-ink)] hover:bg-[var(--color-line-soft)]/50">
+        <span class="flex items-center gap-2.5">
+          <Icon name="info" size={18} class="text-[var(--color-muted)]" />
+          Këshilla për kredinë
+        </span>
+        <span class="transition-transform group-open:rotate-180 text-[var(--color-muted)]">
+          <Icon name="chevron-down" size={18} />
+        </span>
+      </summary>
+      <div class="prose px-5 pb-5">
+        <ul>
+          <li>Sa më i gjatë afati, aq më i ulët kësti — por aq më i madh interesi total.</li>
+          <li>Verifiko nëse interesi është fiks apo i ndryshueshëm (Euribor/Tribor).</li>
+          <li>Kërko APR-në (norma efektive vjetore) që përfshin të gjitha kostot.</li>
+          <li>Krahaso 3-4 banka me të njëjtin kalkulator: ndrysho vetëm normën.</li>
+        </ul>
+      </div>
+    </details>
+
+    <FAQ items={faqs} />
+  </div>
+</BaseLayout>

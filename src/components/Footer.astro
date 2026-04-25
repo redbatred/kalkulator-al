@@ -1,0 +1,36 @@
+---
+import { SITE, TOOLS } from '~/site.config';
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-[var(--color-line)] bg-white mt-20 print:hidden">
+  <div class="max-w-5xl mx-auto px-4 py-12 grid gap-8 sm:grid-cols-3 text-sm">
+    <div class="sm:col-span-1">
+      <div class="font-bold text-lg mb-2 tracking-tight">{SITE.shortName}<span class="text-[var(--color-brand)]">.al</span></div>
+      <p class="text-[var(--color-ink-soft)] leading-relaxed">
+        Kalkulatorë falas online në gjuhën shqipe. Pa regjistrim, pa shkarkim — vetëm hap dhe llogarit.
+      </p>
+    </div>
+    <div>
+      <div class="font-semibold mb-3 text-xs uppercase tracking-wider text-[var(--color-muted)]">Mjete</div>
+      <ul class="space-y-2 text-[var(--color-ink-soft)]">
+        {TOOLS.slice(0, 5).map((t) => (
+          <li><a href={`/${t.slug}`} class="hover:text-[var(--color-ink)]">{t.short}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <div class="font-semibold mb-3 text-xs uppercase tracking-wider text-[var(--color-muted)]">Faqe</div>
+      <ul class="space-y-2 text-[var(--color-ink-soft)]">
+        <li><a href="/rreth-nesh" class="hover:text-[var(--color-ink)]">Rreth Nesh</a></li>
+        <li><a href="/privatesia" class="hover:text-[var(--color-ink)]">Privatësia</a></li>
+        <li><a href="/kushtet" class="hover:text-[var(--color-ink)]">Kushtet</a></li>
+        <li><a href="/kontakt" class="hover:text-[var(--color-ink)]">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-[var(--color-line-soft)]">
+    <div class="max-w-5xl mx-auto px-4 py-4 text-xs text-[var(--color-muted)] text-center">
+      © {year} {SITE.name} · Rezultatet janë tregues — verifiko gjithmonë me një profesionist.
+    </div>
+  </div>
+</footer>

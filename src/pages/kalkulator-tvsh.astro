@@ -1,0 +1,51 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import AdSlot from '~/components/AdSlot.astro';
+import FAQ from '~/components/FAQ.astro';
+import Icon from '~/components/Icon.astro';
+import VatCalculator from '~/islands/VatCalculator.tsx';
+import { SITE, TOOLS } from '~/site.config';
+import { softwareAppLd, breadcrumbLd } from '~/lib/seo';
+
+const tool = TOOLS.find((t) => t.slug === 'kalkulator-tvsh')!;
+const faqs = [
+  { q: 'Sa është norma e TVSH në Shqipëri?', a: 'Standarde <strong>20%</strong>. Reduktuar <strong>6%</strong> (akomodim turistik). <strong>0%</strong> për eksport.' },
+  { q: 'Si shtohet TVSH-ja te një çmim?', a: 'Çmimi me TVSH = Çmimi pa TVSH × 1.20.' },
+  { q: 'Si hiqet TVSH-ja nga vlera?', a: 'Vlera pa TVSH = Vlera me TVSH ÷ 1.20. Zgjidh "Hiq TVSH".' },
+];
+---
+<BaseLayout title={tool.title} description={tool.description} jsonLd={[softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
+  <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
+    <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'TVSH' }]} />
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Kalkulator TVSH</h1>
+    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Shto ose hiq TVSH-në (20% / 6% / 0%) menjëherë.</p>
+
+    <VatCalculator client:idle />
+
+    <AdSlot slot="3333333333" format="rect" />
+
+    <details class="mt-8 group rounded-2xl border border-[var(--color-line)] bg-white overflow-hidden">
+      <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-3 font-semibold text-[var(--color-ink)] hover:bg-[var(--color-line-soft)]/50">
+        <span class="flex items-center gap-2.5">
+          <Icon name="info" size={18} class="text-[var(--color-muted)]" />
+          Çfarë është TVSH
+        </span>
+        <span class="transition-transform group-open:rotate-180 text-[var(--color-muted)]">
+          <Icon name="chevron-down" size={18} />
+        </span>
+      </summary>
+      <div class="prose px-5 pb-5">
+        <p>Tatimi mbi vlerën e shtuar (TVSH) është një tatim i tërthortë mbi konsumin që aplikohet në çdo fazë të prodhimit dhe shitjes së mallrave dhe shërbimeve në Shqipëri.</p>
+        <h3>Normat aktuale</h3>
+        <ul>
+          <li><strong>20%</strong> — shumica e mallrave dhe shërbimeve</li>
+          <li><strong>6%</strong> — akomodim turistik dhe disa kategori të specifikuara</li>
+          <li><strong>0%</strong> — eksportet dhe transaksionet e liruara me kredit</li>
+        </ul>
+      </div>
+    </details>
+
+    <FAQ items={faqs} />
+  </div>
+</BaseLayout>
