@@ -14,7 +14,7 @@ const faqs = [
   { q: 'Çfarë është paga NETO?', a: 'Paga neto është shuma që <strong>merr realisht në dorë</strong> punëmarrësi. Formulë: Neto = Bruto − 9.5% pension − 1.7% shëndetësi − tatim mbi të ardhurat.' },
   { q: 'Si llogaritet paga neto në Shqipëri në 2026?', a: 'Sipas Ligjit 29/2023 (2026): <strong>0%</strong> deri 50.000 lek · <strong>13%</strong> mbi (bruto − 35.000) për 50.001–60.000 lek · <strong>13%</strong> mbi (bruto − 30.000) për 60.001+ lek. Tatimi llogaritet mbi pagën bruto. Bazë pensioni = min(bruto, 186.416 lek/muaj).' },
   { q: 'Sa janë sigurimet shoqërore?', a: 'Punëmarrësi paguan <strong>9.5%</strong> pension + <strong>1.7%</strong> shëndetësor. Punëdhënësi paguan <strong>15%</strong> pension + <strong>1.7%</strong> shëndetësor. Baza për pensionin ka tavan mujor prej 186.416 lek; shëndetësia nuk ka tavan.' },
-  { q: 'Si llogaritet paga në Kosovë?', a: 'Kontribut pensional <strong>5%</strong> punëmarrësi + 5% punëdhënësi (KPMST). Tatimi aplikohet mbi bruto: <strong>0%</strong> deri 250€/muaj · <strong>8%</strong> për 250–450€ · <strong>10%</strong> mbi 450€ (Ligji mbi TAP).' },
+  { q: 'Si llogaritet paga në Kosovë?', a: 'Kontribut pensional <strong>5%</strong> punëmarrësi (k1) + 5% punëdhënësi (k2). Tatimi aplikohet mbi <strong>pagën e tatueshme = bruto − k1</strong>: <strong>0%</strong> deri 250€ · <strong>8%</strong> për 250–450€ · <strong>10%</strong> mbi 450€. Neto = (bruto − k1) − tatim (Ligji mbi TAP).' },
   { q: 'A përfshihen bonuset?', a: 'Kalkulatori llogarit pagën bazë mujore. Për bonuset, shtoji në fushën e bruto për të parë efektin neto.' },
 ];
 const howToLd = {
@@ -64,8 +64,10 @@ const howToLd = {
         </ul>
         <h3>Kontributet & tatimi — Kosovë</h3>
         <ul>
-          <li>Pensioni (KPMST): 5% punëmarrësi + 5% punëdhënësi</li>
-          <li>Tatimi mbi bruto: 0% ≤ 250€ · 8% 250–450€ · 10% &gt; 450€</li>
+          <li>k1 Punëmarrësi: 5% pension · k2 Punëdhënësi: 5% pension</li>
+          <li>Paga e tatueshme (pt) = Bruto − k1</li>
+          <li>Tatimi mbi pt: 0% ≤ 250€ · 8% 250–450€ · 10% &gt; 450€</li>
+          <li>Neto = pt − tatim</li>
         </ul>
       </div>
     </details>

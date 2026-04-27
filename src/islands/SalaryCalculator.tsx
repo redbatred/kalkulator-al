@@ -41,12 +41,36 @@ function alPit(bruto: number): number {
 // PIT applied on gross. Brackets per month:
 //   0% ≤ 250 € · 8% 250–450 € · 10% > 450 €  (Law on PIT, updated 2024/2025)
 const XK_PENSION_RATE = 0.05;
-function xkPit(g: number): number {
-  if (g <= 250) return 0;
-  let t = (Math.min(g, 450) - 250) * 0.08;
-  if (g > 450) t += (g - 450) * 0.10;
+/**
+ * Kosovo PIT — applied on taxable wage pt = bruto − k1 (employee pension).
+ * Brackets (monthly, EUR): 0% ≤ 250 · 8% 250–450 · 10% > 450
+ * Verified against boshti.com (bruto=1895.91 → t=151.11, pn=1650.00).
+ */
+function xkPit(pt: number): number {
+  if (pt <= 250) return 0;
+  let t = (Math.min(pt, 450) - 250) * 0.08;
+  if (pt > 450) t += (pt - 450) * 0.10;
   return t;
 }
+interface XKResult {
+  k1: number; k2: number; pt: number;
+  empPension: number; erPension: number;
+  pit: number; net: number;
+  ssc: number;
+}
+const calcXK = (g: number): XKResult => {
+  const k1 = g * XK_PENSION_RATE;   // employee pension
+  const k2 = g * XK_PENSION_RATE;   // employer pension
+  const pt = g - k1;                 // taxable = bruto - k1
+  const pit = xkPit(pt);             // PIT on taxable
+  return {
+    k1, k2, pt,
+    empPension: k1, erPension: k2,
+    pit,
+    ssc: k1,
+    net: pt - pit,
+  };
+};
 
 interface ALResult {
   p1: number; p2: number;
@@ -72,13 +96,7 @@ const calcAL = (g: number): ALResult => {
     net: g - empPension - empHealth - pit,
   };
 };
-const calcXK = (g: number) => ({
-  pension: g * XK_PENSION_RATE,
-  health:  0,
-  ssc:     g * XK_PENSION_RATE,
-  pit:     xkPit(g),
-  net:     g - g * XK_PENSION_RATE - xkPit(g),
-});
+
 function grossFromNet(net: number, country: Country) {
   let lo = net, hi = net * 3 + 1000;
   const calc = country === 'AL' ? calcAL : calcXK;
@@ -124,7 +142,7 @@ export default function SalaryCalculator() {
     } else {
       const gross = mode === 'gross-to-net' ? amount : grossFromNet(amount, 'XK');
       const r = calcXK(gross);
-      return { gross, p1: gross, p2: gross, empPension: r.pension, empHealth: 0, erPension: gross * XK_PENSION_RATE, erHealth: 0, ...r };
+      return { gross, p1: gross, p2: gross, empHealth: 0, erHealth: 0, ...r };
     }
   }, [country, mode, amount]);
 
@@ -184,10 +202,13 @@ export default function SalaryCalculator() {
             {country === 'AL' && result.p1 < result.gross && (
               <BreakRow label="Bazë sig. shoqëror (p1)" value={c(result.p1)} muted />
             )}
-            <BreakRow label={country === 'AL' ? 'Sig. Shoqëror (9.5%)' : 'Pension (5%)'}
+            <BreakRow label={country === 'AL' ? 'Sig. Shoqëror (9.5%)' : 'Kontribut Punëmarrësi (5%)'}
               value={`− ${c(result.empPension)}`} negative />
             {country === 'AL' && (
               <BreakRow label="Sig. Shëndetësor (1.7%)" value={`− ${c(result.empHealth)}`} negative />
+            )}
+            {country === 'XK' && (
+              <BreakRow label="Paga që tatohet (pb − k1)" value={c((result as any).pt)} muted />
             )}
             <BreakRow label="Tatim mbi të ardhurat" value={`− ${c(result.pit)}`} negative />
             <BreakRow label="Paga NETO" value={c(result.net)} total />
@@ -199,7 +220,7 @@ export default function SalaryCalculator() {
           <div class="breakdown-title">Punëdhënësi</div>
           <div class="breakdown-rows">
             <BreakRow label="Paga Bruto" value={c(result.gross)} />
-            <BreakRow label={country === 'AL' ? 'Sig. Shoqëror (15%)' : 'Pension (5%)'}
+            <BreakRow label={country === 'AL' ? 'Sig. Shoqëror (15%)' : 'Kontribut Punëdhënësi (5%)'}
               value={`+ ${c(result.erPension)}`} />
             {country === 'AL' && (
               <BreakRow label="Sig. Shëndetësor (1.7%)" value={`+ ${c(result.erHealth)}`} />
