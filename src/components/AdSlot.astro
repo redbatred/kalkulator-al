@@ -6,7 +6,7 @@ interface Props {
 }
 const { slot = '0000000000', format = 'auto' } = Astro.props;
 ---
-{SITE.adsense.enabled ? (
+{SITE.adsense.enabled && (
   <aside class="my-6 print:hidden" aria-label="Reklamë">
     <div class="text-[10px] uppercase tracking-wider text-gray-400 mb-1 text-center">Reklamë</div>
     <ins class="adsbygoogle block"
@@ -17,8 +17,9 @@ const { slot = '0000000000', format = 'auto' } = Astro.props;
          data-full-width-responsive="true"></ins>
     <script type="text/partytown" set:html="(adsbygoogle = window.adsbygoogle || []).push({});" />
   </aside>
-) : (
-  <aside class="my-6 print:hidden" aria-label="Reklamë (placeholder)">
-    <div class="ad-slot" data-format={format === 'rect' ? 'rect' : 'auto'}>HAPËSIRË REKLAME</div>
-  </aside>
 )}
+<!-- Ad placeholder (shown when adsense.enabled = false — restore by replacing && above with ternary):
+<aside class="my-6 print:hidden" aria-label="Reklamë (placeholder)">
+  <div class="ad-slot" data-format={format === 'rect' ? 'rect' : 'auto'}>HAPËSIRË REKLAME</div>
+</aside>
+-->
