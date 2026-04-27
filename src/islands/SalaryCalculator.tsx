@@ -7,23 +7,57 @@ import { fmtCurrency } from '~/lib/format';
 type Country = 'AL' | 'XK';
 type Mode = 'gross-to-net' | 'net-to-gross';
 
-function alPit(g: number): number {
-  g = Math.max(0, g);
-  if (g <= 50_000) return 0;
-  if (g <= 60_000) return (g - 50_000) * 0.13;
-  return 0.13 * 25_000 + (g - 60_000) * 0.23;
+// ── Albania ───────────────────────────────────────────────────────────────────
+// Employee: 9.5% pension (shoqëror) + 1.7% health (shëndetësor) = 11.2%
+// Employer: 15% pension + 1.7% health = 16.7%
+const AL_PENSION_RATE  = 0.095;
+const AL_HEALTH_RATE   = 0.017;
+const AL_EMPLOYEE_RATE = AL_PENSION_RATE + AL_HEALTH_RATE; // 0.112
+const AL_EMPLOYER_RATE = 0.167;
+/**
+ * Albanian income tax — Law 29/2023, table effective 2026.
+ * Taxable income = bruto × (1 − 11.2%).
+ * Brackets (applied on taxable):
+ *   bruto 0–40 000        → 0%
+ *   bruto 40 001–50 000   → 6.5% (50%×13%) on (taxable − 30 000)
+ *   bruto 50 001+         → 13% on (taxable − 30 000) up to 200 000
+ *                           22 100 + 23% on (taxable − 200 000) above that
+ */
+function alPit(bruto: number): number {
+  bruto = Math.max(0, bruto);
+  const taxable = bruto * (1 - AL_EMPLOYEE_RATE); // bruto × 0.888
+  if (bruto <= 40_000) return 0;
+  if (bruto <= 50_000) return 0.065 * Math.max(0, taxable - 30_000);
+  if (taxable <= 200_000) return 0.13 * Math.max(0, taxable - 30_000);
+  return 22_100 + 0.23 * (taxable - 200_000); // 22100 = 13% × (200000−30000)
 }
-const AL_EMPLOYEE_RATE = 0.112;
+
+// ── Kosovo ────────────────────────────────────────────────────────────────────
+// Employee & employer each contribute 5% pension (KPMST).
+// PIT applied on gross (not after pension deduction). Brackets per month:
+//   0% ≤ 250 € · 8% 250–450 € · 10% > 450 €  (Law on PIT, updated 2024/2025)
 const XK_PENSION_RATE = 0.05;
 function xkPit(g: number): number {
-  if (g <= 80) return 0;
-  let t = (Math.min(g, 250) - 80) * 0.04;
-  if (g > 250) t += (Math.min(g, 450) - 250) * 0.08;
+  if (g <= 250) return 0;
+  let t = (Math.min(g, 450) - 250) * 0.08;
   if (g > 450) t += (g - 450) * 0.10;
   return t;
 }
-const calcAL = (g: number) => ({ ssc: g * AL_EMPLOYEE_RATE, pit: alPit(g), net: g - g * AL_EMPLOYEE_RATE - alPit(g) });
-const calcXK = (g: number) => ({ ssc: g * XK_PENSION_RATE, pit: xkPit(g), net: g - g * XK_PENSION_RATE - xkPit(g) });
+
+const calcAL = (g: number) => ({
+  pension: g * AL_PENSION_RATE,
+  health:  g * AL_HEALTH_RATE,
+  ssc:     g * AL_EMPLOYEE_RATE,
+  pit:     alPit(g),
+  net:     g * (1 - AL_EMPLOYEE_RATE) - alPit(g),
+});
+const calcXK = (g: number) => ({
+  pension: g * XK_PENSION_RATE,
+  health:  0,
+  ssc:     g * XK_PENSION_RATE,
+  pit:     xkPit(g),
+  net:     g - g * XK_PENSION_RATE - xkPit(g),
+});
 function grossFromNet(net: number, country: Country) {
   let lo = net, hi = net * 3 + 1000;
   const calc = country === 'AL' ? calcAL : calcXK;
@@ -68,7 +102,7 @@ export default function SalaryCalculator() {
     return { gross, ...calc(gross) };
   }, [country, mode, amount]);
 
-  const employerCost = country === 'AL' ? result.gross * 1.167 : result.gross * 1.05;
+  const employerCost = country === 'AL' ? result.gross * (1 + AL_EMPLOYER_RATE) : result.gross * (1 + XK_PENSION_RATE);
   const presets =
     country === 'AL'
       ? mode === 'gross-to-net' ? PRESETS_AL_GROSS : PRESETS_AL_NET
@@ -112,7 +146,8 @@ export default function SalaryCalculator() {
 
       <dl class="mt-4 grid grid-cols-2 gap-2.5">
         <Stat label={mode === 'gross-to-net' ? 'Bruto' : 'Neto'} value={fmtCurrency(mode === 'gross-to-net' ? result.gross : result.net, currency)} />
-        <Stat label={country === 'AL' ? 'Sigurime (11.2%)' : 'Pensioni (5%)'} value={`− ${fmtCurrency(result.ssc, currency)}`} negative />
+        <Stat label={country === 'AL' ? 'Pensioni shoqëror (9.5%)' : 'Pensioni (5%)'} value={`− ${fmtCurrency(result.pension, currency)}`} negative />
+        {country === 'AL' && <Stat label="Sig. shëndetësor (1.7%)" value={`− ${fmtCurrency(result.health, currency)}`} negative />}
         <Stat label="Tatim mbi të ardhurat" value={`− ${fmtCurrency(result.pit, currency)}`} negative />
         <Stat label="Kosto për punëdhënësin" value={fmtCurrency(employerCost, currency)} />
       </dl>

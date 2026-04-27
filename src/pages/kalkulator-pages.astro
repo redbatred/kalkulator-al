@@ -10,11 +10,11 @@ import { softwareAppLd, breadcrumbLd } from '~/lib/seo';
 
 const tool = TOOLS.find((t) => t.slug === 'kalkulator-pages')!;
 const faqs = [
-  { q: 'Çfarë është paga BRUTO?', a: 'Paga bruto është shuma totale që paguan punëdhënësi <strong>para</strong> çdo zbritjeje — pra para taksave dhe sigurimeve shoqërore. Kjo është shifra që shënon kontrata e punës.' },
-  { q: 'Çfarë është paga NETO?', a: 'Paga neto është shuma që <strong>merr realisht në dorë</strong> punëmarrësi, pasi zbriten tatimi mbi të ardhurat dhe sigurimet shoqërore (11.2% në Shqipëri). Neto = Bruto − sigurime − tatim.' },
-  { q: 'Si llogaritet paga neto në Shqipëri në 2026?', a: 'Pas ligjit 29/2023: 0% deri 50.000 lek bruto, 13% mbi pjesën 50.001–60.000, dhe 23% për të ardhurat mbi 60.000. Mblidhen edhe sigurimet 11.2% të punëmarrësit.' },
-  { q: 'Sa janë sigurimet shoqërore?', a: 'Punëmarrësi paguan 9.5% sigurime shoqërore + 1.7% shëndetësore = <strong>11.2%</strong>. Punëdhënësi shton 15% + 1.7%.' },
-  { q: 'Si llogaritet paga në Kosovë?', a: 'Kontribut pensional 5% + tatim me shkallë: 0% deri 80€, 4% nga 80–250€, 8% nga 250–450€, 10% mbi 450€.' },
+  { q: 'Çfarë është paga BRUTO?', a: 'Paga bruto është shuma totale që paguan punëdhënësi <strong>para</strong> çdo zbritjeje — pra para sigurimeve (11.2%) dhe tatimit mbi të ardhurat. Kjo është shifra që shënon kontrata e punës.' },
+  { q: 'Çfarë është paga NETO?', a: 'Paga neto është shuma që <strong>merr realisht në dorë</strong> punëmarrësi. Formulë: Neto = Bruto − 9.5% pension − 1.7% shëndetësi − tatim mbi të ardhurat.' },
+  { q: 'Si llogaritet paga neto në Shqipëri në 2026?', a: 'Sipas tabelës tatimore 2026 (Ligji 29/2023): <strong>0%</strong> deri 40.000 lek bruto · <strong>6.5%</strong> (50%×13%) mbi bazën e tatueshme që tejkalon 30.000 lek për bruto 40.001–50.000 · <strong>13%</strong> mbi bazën e tatueshme mbi 30.000 lek për bruto 50.001+. Baza e tatueshme = Bruto − 11.2% sigurime.' },
+  { q: 'Sa janë sigurimet shoqërore?', a: 'Punëmarrësi paguan 9.5% pension (shoqëror) + 1.7% shëndetësor = <strong>11.2%</strong> të brutos. Punëdhënësi paguan 15% pension + 1.7% shëndetësor = <strong>16.7%</strong> sipër brutos.' },
+  { q: 'Si llogaritet paga në Kosovë?', a: 'Kontribut pensional <strong>5%</strong> punëmarrësi + 5% punëdhënësi (KPMST). Tatimi aplikohet mbi bruto: <strong>0%</strong> deri 250€/muaj · <strong>8%</strong> për 250–450€ · <strong>10%</strong> mbi 450€ (Ligji mbi TAP).' },
   { q: 'A përfshihen bonuset?', a: 'Kalkulatori llogarit pagën bazë mujore. Për bonuset, shtoji në fushën e bruto për të parë efektin neto.' },
 ];
 const howToLd = {
@@ -50,20 +50,22 @@ const howToLd = {
       </summary>
       <div class="prose px-5 pb-5">
         <h3>Tatimi mbi të ardhurat — Shqipëri (2026)</h3>
+        <p>Baza e tatueshme = Bruto − 11.2% sigurime. Normat sipas brutos:</p>
         <ul>
-          <li>0–50.000 lek bruto: <strong>0%</strong></li>
-          <li>50.001–60.000 lek: <strong>13%</strong> mbi pjesën që tejkalon 50.000</li>
-          <li>Mbi 60.000 lek: <strong>23%</strong> mbi pjesën që tejkalon 60.000 + 13% × 25.000</li>
+          <li>0–40.000 lek bruto: <strong>0%</strong></li>
+          <li>40.001–50.000 lek: <strong>6.5%</strong> (50%×13%) mbi bazën e tatueshme mbi 30.000 lek</li>
+          <li>Mbi 50.000 lek: <strong>13%</strong> mbi bazën e tatueshme mbi 30.000 lek</li>
+          <li>Bazë tatueshme mbi 200.000 lek: <strong>22.100 + 23%</strong> mbi 200.000 lek</li>
         </ul>
         <h3>Kontributet — Shqipëri</h3>
         <ul>
-          <li>Punëmarrësi: 9.5% + 1.7% = <strong>11.2%</strong></li>
-          <li>Punëdhënësi: 15% + 1.7% = <strong>16.7%</strong></li>
+          <li>Punëmarrësi: 9.5% pension + 1.7% shëndetësi = <strong>11.2%</strong> të brutos</li>
+          <li>Punëdhënësi: 15% pension + 1.7% shëndetësi = <strong>16.7%</strong> sipër brutos</li>
         </ul>
-        <h3>Kosovë</h3>
+        <h3>Kontributet & tatimi — Kosovë</h3>
         <ul>
-          <li>Pensioni: 5% + 5%</li>
-          <li>Tatimi: 0% &lt; 80€ · 4% 80–250€ · 8% 250–450€ · 10% &gt; 450€</li>
+          <li>Pensioni (KPMST): 5% punëmarrësi + 5% punëdhënësi</li>
+          <li>Tatimi mbi bruto: 0% ≤ 250€ · 8% 250–450€ · 10% &gt; 450€</li>
         </ul>
       </div>
     </details>
