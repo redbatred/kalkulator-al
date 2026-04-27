@@ -1,5 +1,5 @@
 /** @jsxImportSource preact */
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { JSX } from 'preact';
 import { fmtNumber, parseLocaleNumber } from '~/lib/format';
 
@@ -23,8 +23,13 @@ export default function NumberField({
 }: Props) {
   const [text, setText] = useState<string>(fmtNumber(value, decimals));
   const [focused, setFocused] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
+  // When unfocused: keep display in sync with external value changes
   useEffect(() => { if (!focused) setText(fmtNumber(value, decimals)); }, [value, decimals, focused]);
+
+  // After focusing: select all (runs after the re-render that shows raw digits)
+  useEffect(() => { if (focused) inputRef.current?.select(); }, [focused]);
 
   const onInput = (e: JSX.TargetedEvent<HTMLInputElement>) => {
     const raw = (e.currentTarget as HTMLInputElement).value;
@@ -41,13 +46,19 @@ export default function NumberField({
         <span class="text-sm font-semibold text-[var(--color-ink)]">{label}</span>
         <div class="relative mt-2">
           <input
+            ref={inputRef}
             type="text"
             inputMode="decimal"
             autocomplete="off"
             autoFocus={autoFocus}
             value={text}
             onInput={onInput}
-            onFocus={(e) => { setFocused(true); (e.currentTarget as HTMLInputElement).select(); }}
+            onFocus={() => {
+              // Show plain digits when editing — no locale thousands separators
+              const raw = decimals > 0 ? value.toFixed(decimals) : value === 0 ? '' : String(Math.round(value));
+              setFocused(true);
+              setText(raw);
+            }}
             onBlur={() => { setFocused(false); setText(fmtNumber(value, decimals)); }}
             class="input"
             aria-label={label}
