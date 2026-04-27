@@ -87,6 +87,43 @@ button, a.btn, [role="button"] { touch-action: manipulation; }
 .stat dd { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-ink); margin-top: 0.125rem; }
 .stat--negative dd { color: var(--color-ink-soft); }
 
+/* --- Breakdown sections --- */
+.breakdown-section {
+  border: 1.5px solid var(--color-line);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.breakdown-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  background: var(--color-line-soft);
+  padding: 0.5rem 1rem;
+}
+.breakdown-rows { padding: 0.25rem 0; }
+.break-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  gap: 0.75rem;
+}
+.break-row + .break-row { border-top: 1px solid var(--color-line-soft); }
+.break-row-label { font-size: 0.8rem; color: var(--color-ink-soft); }
+.break-row-value { font-size: 0.85rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-ink); white-space: nowrap; }
+.break-row--neg .break-row-value { color: #dc2626; }
+.break-row--muted .break-row-label,
+.break-row--muted .break-row-value { color: var(--color-muted); font-size: 0.75rem; font-weight: 500; }
+.break-row--total {
+  border-top: 1.5px solid var(--color-line) !important;
+  margin-top: 0.125rem;
+  background: var(--color-line-soft);
+}
+.break-row--total .break-row-label { font-weight: 700; font-size: 0.85rem; color: var(--color-ink); }
+.break-row--total .break-row-value { font-size: 0.95rem; color: #16a34a; }
+
 /* --- Form controls --- */
 .input {
   width: 100%;
