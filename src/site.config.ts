@@ -42,6 +42,16 @@ export type Tool = {
 
 export const TOOLS: Tool[] = [
   {
+    slug: 'kalkulator-pensioni',
+    title: 'Kalkulator Pensioni — Pensioni i Pleqërisë Shqipëri 2026',
+    short: 'Kalkulator pensioni',
+    nav: 'Pension',
+    description:
+      'Llogarit pensionin mujor të pleqërisë sipas formulës zyrtare shqiptare: pjesa bazë + pjesa nga fitimet. Parametrat 2026 (ISSH).',
+    icon: 'landmark',
+    category: 'Financa',
+  },
+  {
     slug: 'kalkulator-pages',
     title: 'Kalkulator i Pagës — Neto / Bruto (Shqipëri & Kosovë)',
     short: 'Kalkulator pagash',

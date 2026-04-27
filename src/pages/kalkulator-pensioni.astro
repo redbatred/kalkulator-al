@@ -1,0 +1,85 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import AdSlot from '~/components/AdSlot.astro';
+import FAQ from '~/components/FAQ.astro';
+import Icon from '~/components/Icon.astro';
+import PensionCalculator from '~/islands/PensionCalculator.tsx';
+import { SITE, TOOLS } from '~/site.config';
+import { softwareAppLd, breadcrumbLd } from '~/lib/seo';
+
+const tool = TOOLS.find((t) => t.slug === 'kalkulator-pensioni')!;
+const faqs = [
+  { q: 'Si llogaritet pensioni i pleqërisë në Shqipëri?', a: 'Formula zyrtare: Pension = (vite_kontributesh / vite_të_plota) × bazë_sociale + 1% × fitime_mesatare × vite. Në 2026 vitet e plota janë 39. Baza sociale (pensioni minimal) është rreth 14.016 lek/muaj.' },
+  { q: 'Sa vite kontributesh duhen?', a: 'Minimum 15 vite kontributesh për të përfituar pension pleqërie. Për pension të plotë (100% të bazës sociale) duhen 39 vite kontributesh në 2026. Ky numër arrin 40 vite në 2029.' },
+  { q: 'Në ç\'moshë mund të dal në pension?', a: 'Mosha normale e daljes në pension në 2026: burrat në moshën 65, gratë në moshën 62 (ngrihet me 2 muaj/vit). Pension të hershëm mund të marrësh deri 3 vite para, me ulje 0.6% për çdo muaj.' },
+  { q: 'Çfarë është pensioni i hershëm?', a: 'Mund të largohesh deri 3 vite para moshës normale, nëse ke mbaruar vitet e plota të kontributit (39 vite në 2026). Pensioni ulet me 0.6% për çdo muaj daljet herët. P.sh., 2 vite herët = −14.4%.' },
+  { q: 'A rritet pensioni nëse punoj pas moshës?', a: 'Po — çdo muaj pas moshës normale shton 0.5% në pension. P.sh., 2 vite shtesë = +12% pension.' },
+  { q: 'Çfarë është baza sociale e pensionit?', a: 'Baza sociale (pensioni minimal) është shuma minimale garantuar nga shteti. Indeksohet çdo vit nga Instituti i Sigurimeve Shoqërore (ISSH). Vlera e 2025/2026 është rreth 14.016 lek/muaj.' },
+  { q: 'A ka tavanin e pagës për pension?', a: 'Po — kontributet llogariten vetëm deri në pagën maksimale të siguruar (~176.580 lek/muaj). Fitimi mbi këtë tavan nuk ndikon formulën.' },
+  { q: 'A është pensioni i Kosovës i njëjtë?', a: 'Jo — Kosova ka sistem tjetër: pension bazë universal (rreth 130€/muaj) + pension kontributiv (KPMST) nga kursimet individuale 5%+5%. Pensioni kontributiv është i bazuar në kursime, jo formulë.' },
+];
+const howToLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Si të llogaritet pensioni i pleqërisë në Shqipëri',
+  step: [
+    { '@type': 'HowToStep', name: 'Vendos pagën mesatare', text: 'Shkruaj pagën tënde mesatare bruto gjatë gjithë karrierës.' },
+    { '@type': 'HowToStep', name: 'Rregulllo vitet e kontributit', text: 'Zvarrit rrëshqitësin për vitet e kontributit.' },
+    { '@type': 'HowToStep', name: 'Zgjidh kohën e daljes', text: 'Normal, herët (deri 3 vite, me ulje) ose vonë (me shtesë).' },
+    { '@type': 'HowToStep', name: 'Shih pensionin mujor', text: 'Kalkulatori tregon pensionin mujor, pjesën bazë dhe pjesën nga fitimet.' },
+  ],
+};
+---
+<BaseLayout
+  title={tool.title}
+  description={tool.description}
+  jsonLd={[howToLd, softwareAppLd(tool), breadcrumbLd([{ name: 'Kreu', url: SITE.url }, { name: tool.short, url: SITE.url + '/' + tool.slug }])]}
+>
+  <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
+    <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Pension' }]} />
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Kalkulator Pensioni</h1>
+    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Pensioni i pleqërisë sipas formulës zyrtare shqiptare. Përditësuar 2026.</p>
+
+    <PensionCalculator client:idle />
+
+    <AdSlot slot="3333333333" format="rect" />
+
+    <details class="mt-8 group rounded-2xl border border-[var(--color-line)] bg-white overflow-hidden">
+      <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-3 font-semibold text-[var(--color-ink)] hover:bg-[var(--color-line-soft)]/50">
+        <span class="flex items-center gap-2.5">
+          <Icon name="info" size={18} class="text-[var(--color-muted)]" />
+          Si funksionon kalkulatori
+        </span>
+        <span class="transition-transform group-open:rotate-180 text-[var(--color-muted)]">
+          <Icon name="chevron-down" size={18} />
+        </span>
+      </summary>
+      <div class="prose px-5 pb-5">
+        <h3>Formula zyrtare e pensionit (Shqipëri)</h3>
+        <p>Pensioni mujor i pleqërisë llogaritet me dy pjesë:</p>
+        <ul>
+          <li><strong>Pjesa bazë:</strong> (Vite kontributesh ÷ 39) × 14.016 lek</li>
+          <li><strong>Pjesa nga fitimet:</strong> 1% × Pagë mesatare e siguruar × Vite kontributesh</li>
+        </ul>
+        <p>Pensioni minimal = baza sociale (14.016 lek/muaj). Indeksohet nga ISSH çdo vit.</p>
+        <h3>Parametrat 2026</h3>
+        <ul>
+          <li>Vite të plota kontributesh: <strong>39 vite</strong> (arrin 40 vite në 2029)</li>
+          <li>Mosha normale: <strong>65 vjeç</strong> (burra) · <strong>62 vjeç</strong> (gra)</li>
+          <li>Pension i hershëm: deri 3 vite para, −<strong>0.6%/muaj</strong></li>
+          <li>Pension i shtyrë: +<strong>0.5%/muaj</strong> pas moshës normale</li>
+          <li>Tavan i pagës për sigurime: ~<strong>176.580 lek/muaj</strong></li>
+        </ul>
+        <h3>Burimet</h3>
+        <p>
+          Formula bazohet në Ligjin 7703/1993 "Për Sigurimet Shoqërore" (i ndryshuar),
+          parametrat e publikuar nga SSA (Social Security Programs Throughout the World)
+          dhe ISSH (Instituti i Sigurimeve Shoqërore).
+        </p>
+      </div>
+    </details>
+
+    <FAQ items={faqs} />
+  </div>
+</BaseLayout>

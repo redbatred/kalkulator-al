@@ -15,21 +15,22 @@ const AL_HEALTH_RATE   = 0.017;
 const AL_EMPLOYEE_RATE = AL_PENSION_RATE + AL_HEALTH_RATE; // 0.112
 const AL_EMPLOYER_RATE = 0.167;
 /**
- * Albanian income tax — Law 29/2023, table effective 2026.
+ * Albanian income tax — Law 29/2023, effective 2026. (Source: PwC Tax Summaries, reviewed Feb 2026)
  * Taxable income = bruto × (1 − 11.2%).
- * Brackets (applied on taxable):
- *   bruto 0–40 000        → 0%
- *   bruto 40 001–50 000   → 6.5% (50%×13%) on (taxable − 30 000)
- *   bruto 50 001+         → 13% on (taxable − 30 000) up to 200 000
- *                           22 100 + 23% on (taxable − 200 000) above that
+ *
+ * | Monthly bruto (ALL) | Free amount of taxable | Rate on excess |
+ * |---------------------|------------------------|----------------|
+ * | 0 – 50 000          | all taxable            | 0%             |
+ * | 50 001 – 60 000     | first 35 000 taxable   | 13%            |
+ * | 60 001+             | first 30 000 taxable   | 13%; 22 100 + 23% above 200 000 |
  */
 function alPit(bruto: number): number {
   bruto = Math.max(0, bruto);
   const taxable = bruto * (1 - AL_EMPLOYEE_RATE); // bruto × 0.888
-  if (bruto <= 40_000) return 0;
-  if (bruto <= 50_000) return 0.065 * Math.max(0, taxable - 30_000);
+  if (bruto <= 50_000) return 0;
+  if (bruto <= 60_000) return 0.13 * Math.max(0, taxable - 35_000);
   if (taxable <= 200_000) return 0.13 * Math.max(0, taxable - 30_000);
-  return 22_100 + 0.23 * (taxable - 200_000); // 22100 = 13% × (200000−30000)
+  return 22_100 + 0.23 * (taxable - 200_000); // 22 100 = 13% × (200 000 − 30 000)
 }
 
 // ── Kosovo ────────────────────────────────────────────────────────────────────
