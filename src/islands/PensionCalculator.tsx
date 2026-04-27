@@ -45,7 +45,7 @@ const presetSalaries = [50_000, 80_000, 100_000, 150_000, 200_000].map(v => ({ l
 type Timing = 'normal' | 'early' | 'deferred';
 
 export default function PensionCalculator() {
-  const [avgSalary, setAvgSalary] = useState(80_000);
+  const [avgSalary, setAvgSalary] = useState(0);
   const [years, setYears] = useState(35);
   const [timing, setTiming] = useState<Timing>('normal');
   const [earlyYears, setEarlyYears] = useState(1);

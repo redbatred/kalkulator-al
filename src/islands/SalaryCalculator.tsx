@@ -52,34 +52,19 @@ function xkPit(pt: number): number {
   if (pt > 450) t += (pt - 450) * 0.10;
   return t;
 }
-interface XKResult {
-  k1: number; k2: number; pt: number;
-  empPension: number; erPension: number;
-  pit: number; net: number;
-  ssc: number;
-}
-const calcXK = (g: number): XKResult => {
-  const k1 = g * XK_PENSION_RATE;   // employee pension
-  const k2 = g * XK_PENSION_RATE;   // employer pension
-  const pt = g - k1;                 // taxable = bruto - k1
-  const pit = xkPit(pt);             // PIT on taxable
-  return {
-    k1, k2, pt,
-    empPension: k1, erPension: k2,
-    pit,
-    ssc: k1,
-    net: pt - pit,
-  };
-};
-
-interface ALResult {
-  p1: number; p2: number;
+// Unified result shape — both countries share this type
+interface CalcResult {
+  gross: number;
+  p1: number;         // pension SSC base (AL: capped at AL_PENSION_CEILING; XK: = gross)
+  p2: number;         // health SSC base  (AL: = gross; XK: unused)
   empPension: number; empHealth: number;
-  erPension: number; erHealth: number;
-  pit: number; net: number;
-  ssc: number; // total employee SSC (for compat)
+  erPension: number;  erHealth: number;
+  pit: number; net: number; ssc: number;
+  pt: number;         // PIT taxable base (AL: = gross; XK: = gross − k1)
 }
-const calcAL = (g: number): ALResult => {
+
+const calcAL = (g: number): Omit<CalcResult, 'gross'> => {
+  g = Math.max(0, g);
   const p1 = Math.min(g, AL_PENSION_CEILING);
   const p2 = g;
   const empPension = p1 * AL_PENSION_RATE;
@@ -88,19 +73,32 @@ const calcAL = (g: number): ALResult => {
   const erHealth   = p2 * AL_EMPLOYER_HEALTH_RATE;
   const pit        = alPit(g);
   return {
-    p1, p2,
-    empPension, empHealth,
-    erPension, erHealth,
-    pit,
-    ssc: empPension + empHealth,
+    p1, p2, empPension, empHealth, erPension, erHealth,
+    pit, ssc: empPension + empHealth,
+    pt: g,  // PIT is on full bruto for Albania
     net: g - empPension - empHealth - pit,
   };
 };
 
-function grossFromNet(net: number, country: Country) {
-  let lo = net, hi = net * 3 + 1000;
+const calcXK = (g: number): Omit<CalcResult, 'gross'> => {
+  g = Math.max(0, g);
+  const k1  = g * XK_PENSION_RATE;  // employee pension
+  const pt  = g - k1;               // taxable = bruto − k1
+  const pit = xkPit(pt);
+  return {
+    p1: g, p2: g,
+    empPension: k1, empHealth: 0,
+    erPension: g * XK_PENSION_RATE, erHealth: 0,
+    pit, ssc: k1, pt,
+    net: pt - pit,
+  };
+};
+
+function grossFromNet(net: number, country: Country): number {
+  if (net <= 0) return 0;
+  let lo = net, hi = net * 3 + 1_000;
   const calc = country === 'AL' ? calcAL : calcXK;
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 64; i++) {
     const mid = (lo + hi) / 2;
     if (calc(mid).net > net) hi = mid; else lo = mid;
   }
@@ -117,7 +115,7 @@ const PRESETS_XK_NET   = [300, 500, 800, 1200].map(v => ({ label: fmt(v), value:
 export default function SalaryCalculator() {
   const [country, setCountry] = useState<Country>('AL');
   const [mode, setMode] = useState<Mode>('gross-to-net');
-  const [amount, setAmount] = useState<number>(80000);
+  const [amount, setAmount] = useState<number>(0);
 
   useEffect(() => {
     try {
@@ -135,15 +133,9 @@ export default function SalaryCalculator() {
 
   const currency: 'ALL' | 'EUR' = country === 'AL' ? 'ALL' : 'EUR';
 
-  const result = useMemo(() => {
-    if (country === 'AL') {
-      const gross = mode === 'gross-to-net' ? amount : grossFromNet(amount, 'AL');
-      return { gross, ...calcAL(gross) };
-    } else {
-      const gross = mode === 'gross-to-net' ? amount : grossFromNet(amount, 'XK');
-      const r = calcXK(gross);
-      return { gross, p1: gross, p2: gross, empHealth: 0, erHealth: 0, ...r };
-    }
+  const result = useMemo((): CalcResult => {
+    const gross = mode === 'gross-to-net' ? amount : grossFromNet(amount, country);
+    return { gross, ...(country === 'AL' ? calcAL(gross) : calcXK(gross)) };
   }, [country, mode, amount]);
 
   const erTotal = result.gross + result.erPension + result.erHealth;
@@ -162,11 +154,11 @@ export default function SalaryCalculator() {
       {/* Country toggle */}
       <div class="seg mb-3" role="tablist" aria-label="Shteti">
         <button type="button" class={country === 'AL' ? 'is-active' : ''}
-          onClick={() => { setCountry('AL'); setAmount(mode === 'gross-to-net' ? 80000 : 60000); }}>
+          onClick={() => { setCountry('AL'); setAmount(0); }}>
           <CountryBadge code="AL" /> Shqipëri
         </button>
         <button type="button" class={country === 'XK' ? 'is-active' : ''}
-          onClick={() => { setCountry('XK'); setAmount(mode === 'gross-to-net' ? 600 : 500); }}>
+          onClick={() => { setCountry('XK'); setAmount(0); }}>
           <CountryBadge code="XK" /> Kosovë
         </button>
       </div>
@@ -182,6 +174,7 @@ export default function SalaryCalculator() {
         value={amount}
         onChange={setAmount}
         suffix={currency === 'ALL' ? 'Lek' : '€'}
+        decimals={country === 'XK' ? 2 : 0}
         presets={presets}
         autoFocus
       />
@@ -208,7 +201,7 @@ export default function SalaryCalculator() {
               <BreakRow label="Sig. Shëndetësor (1.7%)" value={`− ${c(result.empHealth)}`} negative />
             )}
             {country === 'XK' && (
-              <BreakRow label="Paga që tatohet (pb − k1)" value={c((result as any).pt)} muted />
+              <BreakRow label="Paga që tatohet (pb − k1)" value={c(result.pt)} muted />
             )}
             <BreakRow label="Tatim mbi të ardhurat" value={`− ${c(result.pit)}`} negative />
             <BreakRow label="Paga NETO" value={c(result.net)} total />
