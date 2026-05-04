@@ -64,7 +64,23 @@ export default function BmiCalculator() {
         Pesha ideale: <strong class="tabular-nums text-[var(--color-ink)]">{fmtNumber(idealMin, 1)} – {fmtNumber(idealMax, 1)} kg</strong>
       </p>
 
+      <dl class="mt-4 grid grid-cols-2 gap-2.5">
+        <Stat label="Gjatësia" value={`${height} cm`} />
+        <Stat label="Pesha" value={`${weight} kg`} />
+        <Stat label="Kategoria" value={cat.label} />
+        <Stat label="Pesha ideale" value={`${fmtNumber(idealMin, 1)} – ${fmtNumber(idealMax, 1)} kg`} />
+      </dl>
+
       <ResultActions text={shareText} shareTitle="Llogaritja BMI" />
+    </div>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div class="stat">
+      <dt>{label}</dt>
+      <dd>{value}</dd>
     </div>
   );
 }
