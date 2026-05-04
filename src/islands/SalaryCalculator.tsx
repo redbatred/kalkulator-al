@@ -175,6 +175,7 @@ export default function SalaryCalculator() {
         onChange={setAmount}
         suffix={currency === 'ALL' ? 'Lek' : '€'}
         decimals={country === 'XK' ? 2 : 0}
+        max={country === 'AL' ? 50_000_000 : 500_000}
         presets={presets}
         autoFocus
       />

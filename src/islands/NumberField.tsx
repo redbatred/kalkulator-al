@@ -55,8 +55,10 @@ export default function NumberField({
   const handleInput = (e: JSX.TargetedEvent<HTMLInputElement>) => {
     const raw = (e.currentTarget as HTMLInputElement).value;
     const parsed = parseLocaleNumber(raw);
-    // No clamping while typing — user must be able to clear freely
-    onChange(isFinite(parsed) ? parsed : 0);
+    let v = isFinite(parsed) ? parsed : 0;
+    // Clamp to max immediately so values can't grow out of screen
+    if (maxRef.current !== undefined && v > maxRef.current) v = maxRef.current;
+    onChange(v);
   };
 
   const handleBlur = () => {

@@ -53,6 +53,7 @@ export default function LoanCalculator() {
           value={amount}
           onChange={setAmount}
           suffix={currency === 'ALL' ? 'Lek' : '€'}
+          max={currency === 'ALL' ? 5_000_000_000 : 50_000_000}
           presets={
             currency === 'ALL'
               ? [

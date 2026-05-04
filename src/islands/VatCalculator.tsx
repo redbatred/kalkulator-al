@@ -39,6 +39,7 @@ export default function VatCalculator() {
         value={amount}
         onChange={setAmount}
         suffix="Lek"
+        max={100_000_000_000}
         presets={[
           { label: '1.000', value: 1000 },
           { label: '5.000', value: 5000 },

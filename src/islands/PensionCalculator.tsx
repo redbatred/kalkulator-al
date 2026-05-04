@@ -75,6 +75,7 @@ export default function PensionCalculator() {
         onChange={setAvgSalary}
         suffix="Lek"
         min={0}
+        max={50_000_000}
         presets={presetSalaries}
         autoFocus
       />
