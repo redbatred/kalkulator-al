@@ -6,7 +6,7 @@ import FAQ from '~/components/FAQ.astro';
 import Icon from '~/components/Icon.astro';
 import SalaryCalculator from '~/islands/SalaryCalculator.tsx';
 import { SITE, TOOLS } from '~/site.config';
-import { softwareAppLd, breadcrumbLd } from '~/lib/seo';
+import { softwareAppLd, breadcrumbLd, webPageLd } from '~/lib/seo';
 
 const tool = TOOLS.find((t) => t.slug === 'kalkulator-pages')!;
 const faqs = [
@@ -16,19 +16,31 @@ const faqs = [
   { q: 'Sa janë sigurimet shoqërore?', a: 'Punëmarrësi paguan <strong>9.5%</strong> pension + <strong>1.7%</strong> shëndetësor. Punëdhënësi paguan <strong>15%</strong> pension + <strong>1.7%</strong> shëndetësor. Baza për pensionin ka tavan mujor prej 186.416 lek; shëndetësia nuk ka tavan.' },
   { q: 'Si llogaritet paga në Kosovë?', a: 'Kontribut pensional <strong>5%</strong> punëmarrësi (k1) + 5% punëdhënësi (k2). Tatimi aplikohet mbi <strong>pagën e tatueshme = bruto − k1</strong>: <strong>0%</strong> deri 250€ · <strong>8%</strong> për 250–450€ · <strong>10%</strong> mbi 450€. Neto = (bruto − k1) − tatim (Ligji mbi TAP).' },
   { q: 'A përfshihen bonuset?', a: 'Kalkulatori llogarit pagën bazë mujore. Për bonuset, shtoji në fushën e bruto për të parë efektin neto.' },
+  { q: 'Sa është paga minimale në Shqipëri 2026?', a: 'Paga minimale bruto nga 1 Janari 2026 është <strong>50.000 lek/muaj</strong> (u rrit nga 40.000 lek). Neto pas sigurimeve dhe tatimit (0% deri 50.000 lek): <strong>44.400 lek/muaj</strong>.' },
+  { q: 'Si llogarit pagën neto nga bruto — hap pas hapi?', a: '<strong>1.</strong> Zbrit pensionin e punonjësit: Bruto × 9.5% (maks. bazë 186.416 lek). <strong>2.</strong> Zbrit shëndetësinë: Bruto × 1.7%. <strong>3.</strong> Llogarit tatimin sipas shkallëve (0%/13%/23%). <strong>4.</strong> Neto = Bruto − pension − shëndetësi − tatim. Kalkulatori i pagës e bën këtë automatikisht.' },
+  { q: 'Si llogaritet paga neto për 80.000 lek bruto?', a: 'Për pagën bruto <strong>80.000 lek</strong>: Pension = 7.600 lek · Shëndetësi = 1.360 lek · Tatim = 6.500 lek (13% × 50.000). <strong>Paga neto = 64.540 lek/muaj</strong>.' },
+  { q: 'Çfarë ndryshoi me pagat në 2026?', a: 'Nga 1 Janari 2026: (1) Paga minimale u rrit nga 40.000 në <strong>50.000 lek</strong> bruto. (2) Baza maksimale për sigurime shoqërore u rrit nga 176.416 në <strong>186.416 lek/muaj</strong>. Normat e tatimit mbetën të njëjta (Ligji 29/2023).' },
+  { q: 'Sa është paga mesatare në Shqipëri?', a: 'Sipas INSTAT, paga mesatare mujore bruto është rreth <strong>80.000–90.000 lek</strong>. Neto e pagës mesatare lëviz rreth <strong>64.000–73.000 lek</strong>, duke varur nga sektori.' },
 ];
 const howToLd = {
-  '@context':'https://schema.org','@type':'HowTo',
-  name:'Si të llogaritet paga neto nga bruto në Shqipëri',
-  step:[
-    {'@type':'HowToStep',name:'Zgjidh shtetin',text:'Shqipëri ose Kosovë.'},
-    {'@type':'HowToStep',name:'Zgjidh drejtimin',text:'Bruto → Neto ose Neto → Bruto.'},
-    {'@type':'HowToStep',name:'Shkruaj shumën',text:'Vendos pagën mujore.'},
-    {'@type':'HowToStep',name:'Shih rezultatin',text:'Paga, sigurimet, tatimi dhe kosto për punëdhënësin shfaqen menjëherë.'},
+  '@context': 'https://schema.org', '@type': 'HowTo',
+  name: 'Si llogaritet paga neto nga bruto — Shqipëri & Kosovë 2026',
+  description: 'Llogarit pagën neto nga bruto duke zbritur sigurimet shoqërore dhe tatimin mbi të ardhurat.',
+  step: [
+    { '@type': 'HowToStep', name: 'Zgjidh shtetin', text: 'Shqipëri ose Kosovë — normat janë të ndryshme.' },
+    { '@type': 'HowToStep', name: 'Zgjidh drejtimin', text: 'Bruto → Neto ose Neto → Bruto.' },
+    { '@type': 'HowToStep', name: 'Vendos shumën', text: 'Shkruaj pagën mujore bruto ose neto në fushën e dhënë.' },
+    { '@type': 'HowToStep', name: 'Lexo rezultatin', text: 'Paga neto, sigurimet, tatimi dhe kosto totale e punëdhënësit shfaqen menjëherë.' },
   ],
 };
+const pageWebLd = webPageLd({
+  url: `${SITE.url}/${tool.slug}`,
+  name: tool.title,
+  description: tool.description,
+  dateModified: '2026-01-22',
+});
 ---
-<BaseLayout title={tool.title} description={tool.description} jsonLd={[howToLd, softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
+<BaseLayout title={tool.title} description={tool.description} jsonLd={[pageWebLd, howToLd, softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
   <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
     <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Pagë' }]} />
     <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Kalkulator Page</h1>
@@ -38,19 +50,11 @@ const howToLd = {
 
     <AdSlot slot="2222222222" format="rect" />
 
-    <details class="mt-8 group rounded-2xl border border-[var(--color-line)] bg-white overflow-hidden">
-      <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-3 font-semibold text-[var(--color-ink)] hover:bg-[var(--color-line-soft)]/50">
-        <span class="flex items-center gap-2.5">
-          <Icon name="info" size={18} class="text-[var(--color-muted)]" />
-          Si funksionon kalkulatori
-        </span>
-        <span class="transition-transform group-open:rotate-180 text-[var(--color-muted)]">
-          <Icon name="chevron-down" size={18} />
-        </span>
-      </summary>
-      <div class="prose px-5 pb-5">
+    <section class="mt-10 rounded-2xl border border-[var(--color-line)] bg-white p-5 md:p-6">
+      <h2 class="text-xl font-bold mb-4">Si llogaritet paga neto — Shqipëri &amp; Kosovë 2026</h2>
+      <div class="prose max-w-none">
         <h3>Tatimi mbi të ardhurat — Shqipëri (2026)</h3>
-        <p>Tatimi llogaritet mbi pagën <strong>bruto</strong> (jo mbi bruto minus sigurimet). Normat mujore (Ligji 29/2023):</p>
+        <p>Tatimi llogaritet mbi pagën <strong>bruto</strong> (jo mbi bruto minus sigurimet). Normat mujore sipas Ligjit 29/2023:</p>
         <ul>
           <li>0–50.000 lek: <strong>0%</strong></li>
           <li>50.001–60.000 lek: <strong>13%</strong> × (bruto − 35.000)</li>
@@ -62,7 +66,7 @@ const howToLd = {
           <li>Punonjësi: 9.5% pension (bazë maks. 186.416 lek/muaj) + 1.7% shëndetësi (pa tavan)</li>
           <li>Punëdhënësi: 15% pension (po e njëjta bazë) + 1.7% shëndetësi (pa tavan)</li>
         </ul>
-        <h3>Kontributet & tatimi — Kosovë</h3>
+        <h3>Kontributet &amp; tatimi — Kosovë</h3>
         <ul>
           <li>k1 Punëmarrësi: 5% pension · k2 Punëdhënësi: 5% pension</li>
           <li>Paga e tatueshme (pt) = Bruto − k1</li>
@@ -70,7 +74,35 @@ const howToLd = {
           <li>Neto = pt − tatim</li>
         </ul>
       </div>
-    </details>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-bold mb-2">Tabela e Pagave Neto — Shqipëri 2026</h2>
+      <p class="text-sm text-[var(--color-ink-soft)] mb-4">Llogaritjet sipas normave 2026: pension 9.5% + shëndetësi 1.7% (tavan pensioni 186.416 lek/muaj). Sigurime = kontributi i punonjësit.</p>
+      <div class="overflow-x-auto rounded-2xl border border-[var(--color-line)]">
+        <table class="w-full text-sm">
+          <thead class="bg-[var(--color-line-soft)] text-[var(--color-ink-soft)] uppercase text-xs">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold">Paga Bruto</th>
+              <th class="px-4 py-3 text-right font-semibold">Sigurime</th>
+              <th class="px-4 py-3 text-right font-semibold">Tatim</th>
+              <th class="px-4 py-3 text-right font-semibold text-[var(--color-ink)]">Paga Neto</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--color-line)]">
+            <tr class="hover:bg-[var(--color-line-soft)]/40"><td class="px-4 py-3 font-medium">50.000 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">5.600 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">0 lek</td><td class="px-4 py-3 text-right font-bold">44.400 lek</td></tr>
+            <tr class="hover:bg-[var(--color-line-soft)]/40"><td class="px-4 py-3 font-medium">55.000 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">6.160 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">2.600 lek</td><td class="px-4 py-3 text-right font-bold">46.240 lek</td></tr>
+            <tr class="hover:bg-[var(--color-line-soft)]/40"><td class="px-4 py-3 font-medium">60.000 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">6.720 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">3.250 lek</td><td class="px-4 py-3 text-right font-bold">50.030 lek</td></tr>
+            <tr class="hover:bg-[var(--color-line-soft)]/40"><td class="px-4 py-3 font-medium">70.000 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">7.840 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">5.200 lek</td><td class="px-4 py-3 text-right font-bold">56.960 lek</td></tr>
+            <tr class="hover:bg-[var(--color-line-soft)]/40"><td class="px-4 py-3 font-medium">80.000 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">8.960 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">6.500 lek</td><td class="px-4 py-3 text-right font-bold">64.540 lek</td></tr>
+            <tr class="hover:bg-[var(--color-line-soft)]/40"><td class="px-4 py-3 font-medium">100.000 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">11.200 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">9.100 lek</td><td class="px-4 py-3 text-right font-bold">79.700 lek</td></tr>
+            <tr class="hover:bg-[var(--color-line-soft)]/40"><td class="px-4 py-3 font-medium">120.000 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">13.440 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">11.700 lek</td><td class="px-4 py-3 text-right font-bold">94.860 lek</td></tr>
+            <tr class="hover:bg-[var(--color-line-soft)]/40"><td class="px-4 py-3 font-medium">150.000 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">16.800 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">15.600 lek</td><td class="px-4 py-3 text-right font-bold">117.600 lek</td></tr>
+            <tr class="hover:bg-[var(--color-line-soft)]/40"><td class="px-4 py-3 font-medium">200.000 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">21.110 lek</td><td class="px-4 py-3 text-right text-[var(--color-ink-soft)]">22.100 lek</td><td class="px-4 py-3 text-right font-bold">156.790 lek</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <FAQ items={faqs} />
   </div>

@@ -34,3 +34,16 @@ export function breadcrumbLd(items: { name: string; url?: string }[]) {
     })),
   };
 }
+
+export function webPageLd(opts: { url: string; name: string; description: string; dateModified: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url: opts.url,
+    name: opts.name,
+    description: opts.description,
+    dateModified: opts.dateModified,
+    inLanguage: 'sq-AL',
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  };
+}
