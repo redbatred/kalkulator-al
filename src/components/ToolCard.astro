@@ -1,19 +1,29 @@
 ---
 import type { Tool } from '~/site.config';
 import Icon from './Icon.astro';
-interface Props { tool: Tool; }
-const { tool } = Astro.props;
+interface Props { tool: Tool; featured?: boolean; }
+const { tool, featured = false } = Astro.props;
 ---
 <a href={`/${tool.slug}`}
-   class="group flex items-center gap-4 rounded-2xl border border-[var(--color-line)] bg-white p-4 md:p-5 hover:border-[var(--color-ink)] hover:shadow-[0_4px_12px_rgba(15,23,42,0.06)] transition-all">
-  <div class="shrink-0 w-12 h-12 grid place-items-center rounded-xl bg-[var(--color-line-soft)] text-[var(--color-ink)] group-hover:bg-[var(--color-ink)] group-hover:text-white transition-colors">
-    <Icon name={tool.icon} size={22} stroke={1.75} />
+   class:list={[
+     "group flex items-start gap-4 rounded-2xl border border-[var(--color-line)] bg-white p-5 transition-all duration-200",
+     "hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(15,23,42,0.09),0_2px_6px_rgba(15,23,42,0.05)] hover:border-[var(--color-line)]",
+     featured && "sm:col-span-2"
+   ]}>
+
+  <!-- icon -->
+  <div class="shrink-0 w-9 h-9 grid place-items-center rounded-xl mt-0.5"
+       style="background: color-mix(in srgb, #c8102e 8%, transparent); color: #c8102e">
+    <Icon name={tool.icon} size={17} stroke={1.75} />
   </div>
+
+  <!-- text + cta -->
   <div class="flex-1 min-w-0">
-    <div class="font-semibold text-base text-[var(--color-ink)] truncate">{tool.short}</div>
-    <p class="text-sm text-[var(--color-ink-soft)] leading-snug line-clamp-2 mt-0.5">{tool.description}</p>
+    <div class="font-semibold text-[0.9375rem] leading-tight text-[var(--color-ink)] mb-1">{tool.short}</div>
+    <p class="text-[0.8125rem] text-[var(--color-ink-soft)] leading-snug line-clamp-2">{tool.description}</p>
+    <div class="mt-2.5 flex items-center gap-1 text-[0.75rem] font-medium text-[var(--color-muted)] transition-all duration-200 group-hover:text-[var(--color-brand)] group-hover:gap-2">
+      <span>Hap</span>
+      <Icon name="arrow-right" size={13} />
+    </div>
   </div>
-  <span class="shrink-0 text-[var(--color-muted)] group-hover:text-[var(--color-ink)] transition-colors">
-    <Icon name="arrow-right" size={20} />
-  </span>
 </a>

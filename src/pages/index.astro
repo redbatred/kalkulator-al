@@ -34,10 +34,10 @@ const features = [
     </div>
   </section>
 
-  <!-- Tools list — single column on mobile, 2 columns on tablet+ -->
+  <!-- Tools list -->
   <section class="px-4 pb-10">
-    <div class="max-w-5xl mx-auto grid gap-3 md:grid-cols-2">
-      {TOOLS.map((t) => <ToolCard tool={t} />)}
+    <div class="max-w-5xl mx-auto grid gap-3 sm:grid-cols-2">
+      {TOOLS.map((t, i) => <ToolCard tool={t} featured={i === TOOLS.length - 1} />)}
     </div>
   </section>
 
