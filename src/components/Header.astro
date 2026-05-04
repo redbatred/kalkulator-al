@@ -26,12 +26,24 @@ const pathname = Astro.url.pathname;
     </nav>
 
     <!-- Mobile nav: hamburger dropdown -->
-    <details class="relative group md:hidden">
-      <summary class="list-none cursor-pointer flex items-center gap-1.5 px-3 h-10 rounded-xl hover:bg-[var(--color-line-soft)] text-sm font-semibold select-none">
-        <Icon name="menu" size={18} />
+    <div class="relative md:hidden" id="mobile-nav">
+      <button
+        id="mobile-nav-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-menu"
+        aria-label="Hap menunë"
+        class="cursor-pointer flex items-center gap-1.5 px-3 h-10 rounded-xl hover:bg-[var(--color-line-soft)] text-sm font-semibold select-none"
+      >
+        <span id="mobile-nav-icon-menu"><Icon name="menu" size={18} /></span>
+        <span id="mobile-nav-icon-x" class="hidden"><Icon name="x" size={18} /></span>
         <span>Mjete</span>
-      </summary>
-      <div class="absolute right-0 mt-2 w-72 max-w-[92vw] bg-white border border-[var(--color-line)] rounded-2xl shadow-lg p-2 z-40">
+      </button>
+      <div
+        id="mobile-nav-menu"
+        hidden
+        class="absolute right-0 mt-2 w-72 max-w-[92vw] bg-white border border-[var(--color-line)] rounded-2xl shadow-lg p-2 z-40"
+      >
         <a href="/" class={`flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[var(--color-line-soft)] text-sm ${pathname === '/' ? 'text-[var(--color-ink)] font-semibold' : 'text-[var(--color-ink-soft)]'}`}>
           <Icon name="home" size={18} />
           <span>Kreu</span>
@@ -46,7 +58,35 @@ const pathname = Astro.url.pathname;
           </a>
         ))}
       </div>
-    </details>
+    </div>
+
+    <script>
+      const btn  = document.getElementById('mobile-nav-btn')!;
+      const menu = document.getElementById('mobile-nav-menu')!;
+      const iconMenu = document.getElementById('mobile-nav-icon-menu')!;
+      const iconX    = document.getElementById('mobile-nav-icon-x')!;
+
+      function open() {
+        menu.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        iconMenu.classList.add('hidden');
+        iconX.classList.remove('hidden');
+      }
+      function close() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        iconMenu.classList.remove('hidden');
+        iconX.classList.add('hidden');
+      }
+
+      btn.addEventListener('click', () => menu.hidden ? open() : close());
+
+      document.addEventListener('click', (e) => {
+        if (!menu.hidden && !document.getElementById('mobile-nav')!.contains(e.target as Node)) {
+          close();
+        }
+      });
+    </script>
 
   </div>
 </header>
