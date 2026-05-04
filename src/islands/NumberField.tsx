@@ -1,5 +1,5 @@
 /** @jsxImportSource preact */
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef } from 'preact/hooks';
 import type { JSX } from 'preact';
 import { fmtNumber, parseLocaleNumber } from '~/lib/format';
 
@@ -21,23 +21,55 @@ export default function NumberField({
   label, value, onChange, suffix, decimals = 0,
   step = 1, min = 0, max, presets, hint, autoFocus,
 }: Props) {
-  const [text, setText] = useState<string>(fmtNumber(value, decimals));
-  const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // When unfocused: keep display in sync with external value changes
-  useEffect(() => { if (!focused) setText(fmtNumber(value, decimals)); }, [value, decimals, focused]);
+  // Always-current refs — never stale inside event handlers
+  const valueRef    = useRef(value);
+  const decimalsRef = useRef(decimals);
+  const maxRef      = useRef(max);
+  const minRef      = useRef(min);
+  valueRef.current    = value;
+  decimalsRef.current = decimals;
+  maxRef.current      = max;
+  minRef.current      = min;
 
-  // After focusing: select all (runs after the re-render that shows raw digits)
-  useEffect(() => { if (focused) inputRef.current?.select(); }, [focused]);
+  // Sync formatted value to DOM only when the input is NOT actively focused.
+  // Uses document.activeElement — a synchronous, never-stale DOM check.
+  useEffect(() => {
+    const el = inputRef.current;
+    if (el && document.activeElement !== el) {
+      el.value = fmtNumber(value, decimals);
+    }
+  }, [value, decimals]);
 
-  const onInput = (e: JSX.TargetedEvent<HTMLInputElement>) => {
+  const handleFocus = () => {
+    const el = inputRef.current;
+    if (!el) return;
+    const v = valueRef.current;
+    const d = decimalsRef.current;
+    // Show raw digits while editing — no thousands separators. Empty for 0.
+    el.value = v === 0 ? '' : d > 0 ? v.toFixed(d) : String(Math.round(v));
+    el.select();
+  };
+
+  const handleInput = (e: JSX.TargetedEvent<HTMLInputElement>) => {
     const raw = (e.currentTarget as HTMLInputElement).value;
-    setText(raw);
     const parsed = parseLocaleNumber(raw);
-    if (max !== undefined && parsed > max) onChange(max);
-    else if (parsed < min) onChange(min);
-    else onChange(parsed);
+    // No clamping while typing — user must be able to clear freely
+    onChange(isFinite(parsed) ? parsed : 0);
+  };
+
+  const handleBlur = () => {
+    const el = inputRef.current;
+    if (!el) return;
+    const v = valueRef.current;
+    const d = decimalsRef.current;
+    // Clamp only on blur
+    let clamped = isFinite(v) ? v : 0;
+    if (maxRef.current !== undefined && clamped > maxRef.current) clamped = maxRef.current;
+    if (clamped < minRef.current) clamped = minRef.current;
+    if (clamped !== v) onChange(clamped);
+    el.value = fmtNumber(clamped, d);
   };
 
   return (
@@ -51,15 +83,9 @@ export default function NumberField({
             inputMode="decimal"
             autocomplete="off"
             autoFocus={autoFocus}
-            value={text}
-            onInput={onInput}
-            onFocus={() => {
-              // Show plain digits when editing — no locale thousands separators
-              const raw = decimals > 0 ? value.toFixed(decimals) : value === 0 ? '' : String(Math.round(value));
-              setFocused(true);
-              setText(raw);
-            }}
-            onBlur={() => { setFocused(false); setText(fmtNumber(value, decimals)); }}
+            onFocus={handleFocus}
+            onInput={handleInput}
+            onBlur={handleBlur}
             class="input"
             aria-label={label}
           />

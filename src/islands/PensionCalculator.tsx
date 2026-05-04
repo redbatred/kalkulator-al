@@ -1,5 +1,6 @@
 /** @jsxImportSource preact */
 import { useMemo, useState } from 'preact/hooks';
+import NumberField from './NumberField';
 import ResultActions from './ResultActions';
 import { fmtCurrency } from '~/lib/format';
 
@@ -68,32 +69,15 @@ export default function PensionCalculator() {
   return (
     <div class="card card-lg p-5 md:p-7 print-card">
       {/* ── Salary input ── */}
-      <div class="mb-4">
-        <label class="block text-sm font-medium mb-1" for="avg-salary">
-          Paga mesatare bruto gjatë karrierës (lek/muaj)
-        </label>
-        <input
-          id="avg-salary"
-          type="number"
-          class="input w-full"
-          min={0}
-          step={1000}
-          value={avgSalary}
-          onInput={(e) => setAvgSalary(Math.max(0, Number((e.target as HTMLInputElement).value)))}
-        />
-        <div class="flex flex-wrap gap-1.5 mt-2">
-          {presetSalaries.map(({ label, value }) => (
-            <button
-              key={value}
-              type="button"
-              class={`preset-btn${avgSalary === value ? ' is-active' : ''}`}
-              onClick={() => setAvgSalary(value)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+      <NumberField
+        label="Paga mesatare bruto gjatë karrierës (lek/muaj)"
+        value={avgSalary}
+        onChange={setAvgSalary}
+        suffix="Lek"
+        min={0}
+        presets={presetSalaries}
+        autoFocus
+      />
 
       {/* ── Years of contribution ── */}
       <div class="mb-4">

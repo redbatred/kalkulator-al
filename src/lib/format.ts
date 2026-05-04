@@ -34,6 +34,8 @@ export const parseLocaleNumber = (s: string | number): number => {
     // comma is decimal (sq-AL style) → strip dots, swap comma to dot
     normalized = cleaned.replace(/\./g, '').replace(',', '.');
   }
+  // A lone '-', '.', ',' or empty means the user is mid-typing — treat as 0
+  if (/^-?[.,]?$/.test(normalized)) return 0;
   const n = parseFloat(normalized);
   return isFinite(n) ? n : 0;
 };
