@@ -40,7 +40,7 @@ export default function BmiCalculator() {
         <div class="flex items-end gap-3 flex-wrap">
           <div>
             <div class="result-label">BMI</div>
-            <div class="result-value" style="color:#16a34a">{fmtNumber(bmi, 1)}</div>
+            <div class="result-value" style={{ color: cat.color }}>{fmtNumber(bmi, 1)}</div>
           </div>
           <div class="ml-auto inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold mb-1"
                style={{ background: cat.color + '15', color: cat.color }}>
