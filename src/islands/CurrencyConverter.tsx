@@ -6,12 +6,17 @@ import Icon from './Icon';
 import { fmtNumber } from '~/lib/format';
 
 const FALLBACK: Record<string, number> = {
-  EUR: 1, ALL: 99.5, USD: 1.08, GBP: 0.85, CHF: 0.96, TRY: 35.5, MKD: 61.5, RSD: 117.0,
+  EUR: 1, ALL: 109.5, USD: 1.08, GBP: 0.85, CHF: 0.94, TRY: 36.8, MKD: 61.5, RSD: 117.0,
 };
 const ORDER = ['ALL', 'EUR', 'USD', 'GBP', 'CHF', 'TRY', 'MKD', 'RSD'];
 const CURRENCY_FLAG: Record<string, string> = {
   ALL: 'al', EUR: 'eu', USD: 'us', GBP: 'gb', CHF: 'ch', TRY: 'tr', MKD: 'mk', RSD: 'rs',
 };
+
+// fawazahmed0/currency-api via jsDelivr — free, no API key, daily rates, supports ALL/MKD/RSD
+const API_URL = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json';
+// Fallback mirror in case primary is slow
+const API_FALLBACK = 'https://latest.currency-api.pages.dev/v1/currencies/eur.json';
 
 export default function CurrencyConverter() {
   const [amount, setAmount] = useState(100);
@@ -21,15 +26,27 @@ export default function CurrencyConverter() {
   const [updated, setUpdated] = useState<string>('kurs i paracaktuar');
 
   useEffect(() => {
-    fetch('https://api.exchangerate.host/latest?base=EUR&symbols=' + ORDER.join(','))
+    const parse = (d: any) => {
+      const r = d?.eur;
+      if (!r) return false;
+      const mapped: Record<string, number> = { EUR: 1 };
+      for (const code of ORDER) {
+        const val = r[code.toLowerCase()];
+        if (val) mapped[code] = val;
+      }
+      setRates(mapped);
+      if (d.date) setUpdated('përditësuar ' + d.date);
+      return true;
+    };
+    fetch(API_URL)
       .then((r) => r.json())
-      .then((d) => {
-        if (d?.rates) {
-          setRates({ EUR: 1, ...d.rates });
-          if (d.date) setUpdated('përditësuar ' + d.date);
-        }
-      })
-      .catch(() => {});
+      .then((d) => { if (!parse(d)) throw new Error('bad'); })
+      .catch(() =>
+        fetch(API_FALLBACK)
+          .then((r) => r.json())
+          .then(parse)
+          .catch(() => {})
+      );
   }, []);
 
   const result = useMemo(() => {
