@@ -103,14 +103,25 @@ const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       </>
     )}
 
-    <!-- Structured data (WebSite without SearchAction — no on-site search exists) -->
+    <!-- Structured data: WebSite + Organization (Google uses Organization.logo for SERP icon) -->
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: SITE.name,
       url: SITE.url,
       inLanguage: 'sq-AL',
-      publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: { '@type': 'ImageObject', url: SITE.url + '/logo.png', width: 760, height: 760 } },
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: SITE.name,
+      url: SITE.url,
+      logo: {
+        '@type': 'ImageObject',
+        url: SITE.url + '/logo.png',
+        width: 1024,
+        height: 1024,
+      },
     })} />
     {ldArray.map((ld) => (
       <script type="application/ld+json" set:html={JSON.stringify(ld)} />
