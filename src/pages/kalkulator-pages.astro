@@ -31,8 +31,8 @@ const howToLd = {
 <BaseLayout title={tool.title} description={tool.description} jsonLd={[howToLd, softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
   <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
     <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Pagë' }]} />
-    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Kalkulator Pagash</h1>
-    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Bruto ↔ Neto për Shqipëri & Kosovë. Përditësuar 2026.</p>
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Kalkulator Page</h1>
+    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Llogarit pagën neto nga bruto (ose anasjelltas) — Shqipëri &amp; Kosovë. Përditësuar 2026.</p>
 
     <SalaryCalculator client:idle />
 

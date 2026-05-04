@@ -7,8 +7,11 @@ export const SITE = {
     'Kalkulator falas online për Shqipërinë dhe Kosovën: pagë neto/bruto, TVSH, kredi, BMI, konvertues valutash dhe më shumë. Pa regjistrim, i shpejtë, i saktë.',
   keywords: [
     'kalkulator',
+    'kalkulator page',
     'kalkulator pages',
     'kalkulator pagash',
+    'llogarit pagen',
+    'llogarit pages',
     'pagë neto bruto Shqipëri',
     'kalkulator TVSH',
     'kalkulator kredie',
@@ -53,11 +56,11 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'kalkulator-pages',
-    title: 'Kalkulator i Pagës — Neto / Bruto (Shqipëri & Kosovë)',
-    short: 'Kalkulator pagash',
+    title: 'Kalkulator Page — Llogarit Pagën Neto & Bruto (Shqipëri & Kosovë 2026)',
+    short: 'Kalkulator page',
     nav: 'Paga',
     description:
-      'Llogarit pagën neto nga bruto (ose anasjelltas) sipas tatimit mbi të ardhurat dhe sigurimeve shoqërore për Shqipërinë dhe Kosovën.',
+      'Llogarit pagën neto nga bruto — kalkulator page falas për Shqipërinë dhe Kosovën. Shih sigurimet, tatimin dhe koston e punëdhënësit menjëherë.'
     icon: 'landmark',
     category: 'Financa',
   },
