@@ -3,6 +3,7 @@ import '~/styles/global.css';
 import { SITE } from '~/site.config';
 import Header from '~/components/Header.astro';
 import Footer from '~/components/Footer.astro';
+import { Analytics } from '@vercel/analytics/astro';
 
 interface Props {
   title: string;
@@ -138,5 +139,6 @@ const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <slot />
     </main>
     <Footer />
+    <Analytics />
   </body>
 </html>
