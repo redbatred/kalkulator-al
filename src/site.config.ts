@@ -32,7 +32,7 @@ export const SITE = {
     enabled: false, // kalo ne true pasi te aprovohet llogaria
   },
   ga: {
-    id: '', // p.sh. 'G-XXXXXXXXXX'
+    id: 'G-CDJC8JPYSB',
   },
   author: 'Kalkulator.al',
 } as const;
