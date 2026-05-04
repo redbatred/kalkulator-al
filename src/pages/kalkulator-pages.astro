@@ -21,10 +21,13 @@ const faqs = [
   { q: 'Si llogaritet paga neto për 80.000 lek bruto?', a: 'Për pagën bruto <strong>80.000 lek</strong>: Pension = 7.600 lek · Shëndetësi = 1.360 lek · Tatim = 6.500 lek (13% × 50.000). <strong>Paga neto = 64.540 lek/muaj</strong>.' },
   { q: 'Çfarë ndryshoi me pagat në 2026?', a: 'Nga 1 Janari 2026: (1) Paga minimale u rrit nga 40.000 në <strong>50.000 lek</strong> bruto. (2) Baza maksimale për sigurime shoqërore u rrit nga 176.416 në <strong>186.416 lek/muaj</strong>. Normat e tatimit mbetën të njëjta (Ligji 29/2023).' },
   { q: 'Sa është paga mesatare në Shqipëri?', a: 'Sipas INSTAT, paga mesatare mujore bruto është rreth <strong>80.000–90.000 lek</strong>. Neto e pagës mesatare lëviz rreth <strong>64.000–73.000 lek</strong>, duke varur nga sektori.' },
+  { q: 'Si konvertohet bruto ne neto në Shqipëri?', a: 'Për të kthyer <strong>bruto ne neto</strong>: (1) Zbrit pensionin 9.5% + shëndetësinë 1.7% nga bruto. (2) Llogarit tatimin sipas shkallëve (0%/13%/23%). (3) Neto = Bruto − sigurime − tatim. Kalkulatori i mësipërm e bën këtë automatikisht — fut pagën bruto dhe lexo neto menjëherë.' },
+  { q: 'Si llogaritet neto ne bruto (reverse)?', a: 'Për të gjetur pagën <strong>bruto nga neto</strong>, zgjidh "Neto → Bruto" në kalkulator. Sistemi gjen me iterim vlerën bruto që prodhon pikërisht netoën e dhënë, duke marrë parasysh sigurimet dhe tatimin sipas ligjit 2026.' },
+  { q: 'Çfarë do të thotë "bruto to neto Albania"?', a: '"<strong>Bruto to neto Albania</strong>" është shprehja angleze për llogaritjen e pagës neto nga bruto sipas ligjit shqiptar. Normat: sigurime punonjësi 11.2%, tatim 0%–23% sipas shkallëve. Kalkulatori i pagës kalkulator.al e bën këtë llogaritje falas dhe në kohë reale.' },
 ];
 const howToLd = {
   '@context': 'https://schema.org', '@type': 'HowTo',
-  name: 'Si llogaritet paga neto nga bruto — Shqipëri & Kosovë 2026',
+  name: 'Bruto ne Neto — Si konvertohet paga bruto ne neto Shqipëri & Kosovë 2026',
   description: 'Llogarit pagën neto nga bruto duke zbritur sigurimet shoqërore dhe tatimin mbi të ardhurat.',
   step: [
     { '@type': 'HowToStep', name: 'Zgjidh shtetin', text: 'Shqipëri ose Kosovë — normat janë të ndryshme.' },
@@ -44,15 +47,15 @@ const pageWebLd = webPageLd({
 <BaseLayout title={tool.title} description={tool.description} jsonLd={[pageWebLd, howToLd, softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
   <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
     <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Pagë' }]} />
-    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Kalkulator Page</h1>
-    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Llogarit pagën neto nga bruto (ose anasjelltas) — Shqipëri &amp; Kosovë. Përditësuar 2026.</p>
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Bruto ne Neto — Kalkulator Page</h1>
+    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Konverto pagën <strong>bruto ne neto</strong> ose <strong>neto ne bruto</strong> menjëherë — Shqipëri &amp; Kosovë. Përditësuar 2026.</p>
 
     <SalaryCalculator client:idle />
 
     <AdSlot slot="2222222222" format="rect" />
 
     <section class="mt-10 rounded-2xl border border-[var(--color-line)] bg-white p-5 md:p-6">
-      <h2 class="text-xl font-bold mb-4">Si llogaritet paga neto — Shqipëri &amp; Kosovë 2026</h2>
+      <h2 class="text-xl font-bold mb-4">Si konvertohet paga bruto ne neto — Shqipëri &amp; Kosovë 2026</h2>
       <div class="prose max-w-none">
         <h3>Tatimi mbi të ardhurat — Shqipëri (2026)</h3>
         <p>Tatimi llogaritet mbi pagën <strong>bruto</strong> (jo mbi bruto minus sigurimet). Normat mujore sipas Ligjit 29/2023:</p>
