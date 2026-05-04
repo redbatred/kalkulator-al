@@ -5,6 +5,7 @@ import AdSlot from '~/components/AdSlot.astro';
 import FAQ from '~/components/FAQ.astro';
 import Icon from '~/components/Icon.astro';
 import { SITE, TOOLS } from '~/site.config';
+import { websiteLd, siteNavigationLd } from '~/lib/seo';
 
 const orgLd = { '@context':'https://schema.org', '@type':'Organization', name:SITE.name, url:SITE.url, logo:SITE.url+'/favicon.svg' };
 const itemListLd = { '@context':'https://schema.org', '@type':'ItemList', itemListElement: TOOLS.map((t,i)=>({'@type':'ListItem',position:i+1,url:SITE.url+'/'+t.slug,name:t.short})) };
@@ -21,7 +22,7 @@ const features = [
   { icon: 'calendar', t: 'Përditësuar 2026', d: 'Sipas legjislacionit më të ri.' },
 ];
 ---
-<BaseLayout title={`${SITE.name} — Kalkulatorë Online Falas në Shqip`} description={SITE.description} jsonLd={[orgLd, itemListLd]}>
+<BaseLayout title={`${SITE.name} — Kalkulatorë Online Falas në Shqip`} description={SITE.description} jsonLd={[websiteLd(), siteNavigationLd(TOOLS), orgLd, itemListLd]}>
   <!-- Hero -->
   <section class="px-4 pt-10 md:pt-16 pb-8">
     <div class="max-w-3xl mx-auto text-center">

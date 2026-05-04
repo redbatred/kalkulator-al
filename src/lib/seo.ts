@@ -2,6 +2,38 @@ import type { Tool } from '~/site.config';
 import { SITE } from '~/site.config';
 
 /**
+ * WebSite schema — helps Google understand the site and show sitelinks.
+ */
+export function websiteLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+    inLanguage: 'sq-AL',
+    description: SITE.description,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
+  };
+}
+
+/**
+ * SiteNavigationElement schema — signals to Google which pages are
+ * the main nav destinations (boosts sitelinks eligibility).
+ */
+export function siteNavigationLd(tools: Tool[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SiteNavigationElement',
+    name: tools.map((t) => t.short),
+    url: tools.map((t) => `${SITE.url}/${t.slug}`),
+  };
+}
+
+/**
  * Build a SoftwareApplication JSON-LD block for a calculator tool page.
  * Helps the page qualify for richer SERP treatment (free price, category badge).
  */
