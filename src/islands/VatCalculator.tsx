@@ -63,7 +63,7 @@ export default function VatCalculator() {
 
       <div class="result mt-6 pop" aria-live="polite">
         <div class="result-label">{headlineLabel}</div>
-        <div class="result-value">{fmtCurrency(headline, 'ALL')}</div>
+        <div class="result-value" style="color:#16a34a">{fmtCurrency(headline, 'ALL')}</div>
       </div>
 
       <dl class="mt-4 grid grid-cols-2 gap-2.5">

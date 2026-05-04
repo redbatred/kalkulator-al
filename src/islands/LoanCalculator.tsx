@@ -96,7 +96,7 @@ export default function LoanCalculator() {
 
       <div class="result mt-6 pop" aria-live="polite">
         <div class="result-label">Kësti mujor</div>
-        <div class="result-value">{fmtCurrency(payment, currency)}</div>
+        <div class="result-value" style="color:#16a34a">{fmtCurrency(payment, currency)}</div>
       </div>
 
       <dl class="mt-4 grid grid-cols-2 gap-2.5">

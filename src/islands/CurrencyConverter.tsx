@@ -91,7 +91,7 @@ export default function CurrencyConverter() {
         <div>
           <div class="text-sm font-semibold mb-2 text-[var(--color-ink)]">Në {to}</div>
           <div class="result pop" aria-live="polite">
-            <div class="result-value">
+            <div class="result-value" style="color:#16a34a">
               {fmtNumber(result, decimals)}
               <span class="ml-2 text-xl font-semibold text-[var(--color-muted)]">{to}</span>
             </div>
