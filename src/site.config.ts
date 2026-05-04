@@ -28,7 +28,7 @@ export const SITE = {
   ],
   // Replace before going live in production
   adsense: {
-    client: 'ca-pub-0000000000000000', // <-- vendos ID-në tënde të AdSense
+    client: 'ca-pub-3967553861081429',
     enabled: false, // kalo ne true pasi te aprovohet llogaria
   },
   ga: {
