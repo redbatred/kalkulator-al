@@ -89,7 +89,15 @@ export default function ResultActions({ text, shareTitle = 'Rezultati', shareUrl
 <title>${pageTitle} — Kalkulator.al</title>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  @page { margin: 18mm 16mm 14mm; }
+  @page {
+    margin: 18mm 16mm 14mm;
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+    @top-left { content: none; }
+    @top-center { content: none; }
+    @top-right { content: none; }
+  }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     font-size: 10.5pt; color: #0f172a; background: white;
@@ -170,6 +178,8 @@ export default function ResultActions({ text, shareTitle = 'Rezultati', shareUrl
     if (!win) { window.print(); return; }
     win.document.write(html);
     win.document.close();
+    // Replace about:blank with a real URL so Chrome doesn't show it in the footer
+    try { win.history.replaceState({}, '', location.href); } catch {}
     win.focus();
     // Give browser time to render fonts before triggering print dialog
     setTimeout(() => { win.print(); }, 400);
