@@ -60,7 +60,7 @@ export const TOOLS: Tool[] = [
     short: 'Kalkulator page',
     nav: 'Paga',
     description:
-      'Llogarit pagën neto nga bruto — kalkulator page falas për Shqipërinë dhe Kosovën. Shih sigurimet, tatimin dhe koston e punëdhënësit menjëherë.'
+      'Llogarit pagën neto nga bruto — kalkulator page falas për Shqipërinë dhe Kosovën. Shih sigurimet, tatimin dhe koston e punëdhënësit menjëherë.',
     icon: 'landmark',
     category: 'Financa',
   },
