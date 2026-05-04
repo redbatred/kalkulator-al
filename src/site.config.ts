@@ -56,7 +56,7 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'kalkulator-pages',
-    title: 'Kalkulator Page — Llogarit Pagën Neto & Bruto (Shqipëri & Kosovë 2026)',
+    title: 'Kalkulator Page: Llogarit Pagën Neto & Bruto Shqipëri & Kosovë 2026',
     short: 'Kalkulator page',
     nav: 'Paga',
     description:

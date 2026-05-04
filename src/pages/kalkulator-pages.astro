@@ -38,6 +38,7 @@ const pageWebLd = webPageLd({
   name: tool.title,
   description: tool.description,
   dateModified: '2026-01-22',
+  image: `${SITE.url}/og-default.png`,
 });
 ---
 <BaseLayout title={tool.title} description={tool.description} jsonLd={[pageWebLd, howToLd, softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>

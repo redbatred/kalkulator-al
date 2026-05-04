@@ -35,7 +35,7 @@ export function breadcrumbLd(items: { name: string; url?: string }[]) {
   };
 }
 
-export function webPageLd(opts: { url: string; name: string; description: string; dateModified: string }) {
+export function webPageLd(opts: { url: string; name: string; description: string; dateModified: string; image?: string }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -45,5 +45,6 @@ export function webPageLd(opts: { url: string; name: string; description: string
     dateModified: opts.dateModified,
     inLanguage: 'sq-AL',
     publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    ...(opts.image ? { primaryImageOfPage: { '@type': 'ImageObject', url: opts.image, width: 1200, height: 630 } } : {}),
   };
 }
