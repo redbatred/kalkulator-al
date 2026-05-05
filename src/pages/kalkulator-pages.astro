@@ -10,6 +10,8 @@ import { softwareAppLd, breadcrumbLd, webPageLd } from '~/lib/seo';
 
 const tool = TOOLS.find((t) => t.slug === 'kalkulator-pages')!;
 const faqs = [
+  { q: 'Si llogarit bruto neto — formula e shpejtë?', a: 'Për të <strong>llogarit bruto neto</strong>: Neto = Bruto − (Bruto × 9.5%) − (Bruto × 1.7%) − Tatim. Tatimi është 0% deri 50.000 lek, 13% mbi 50.000 lek. Kalkulatori i mësipërm e bën automatikisht — fut bruto, merr neto menjëherë.' },
+  { q: 'Si llogarit neto bruto (nga neto tek bruto)?', a: 'Për të <strong>llogarit neto bruto</strong> (reverse), zgjidh "Neto → Bruto" dhe fut pagën neto. Sistemi gjen me iterim vlerën bruto që prodhon pikërisht netoën e dhënë. Kjo është e dobishme kur biznesi dëshiron të ofrojë një pagë neto të caktuar.' },
   { q: 'Çfarë është paga BRUTO?', a: 'Paga bruto është shuma totale që paguan punëdhënësi <strong>para</strong> çdo zbritjeje — pra para sigurimeve (11.2%) dhe tatimit mbi të ardhurat. Kjo është shifra që shënon kontrata e punës.' },
   { q: 'Çfarë është paga NETO?', a: 'Paga neto është shuma që <strong>merr realisht në dorë</strong> punëmarrësi. Formulë: Neto = Bruto − 9.5% pension − 1.7% shëndetësi − tatim mbi të ardhurat.' },
   { q: 'Si llogaritet paga neto në Shqipëri në 2026?', a: 'Sipas Ligjit 29/2023 (2026): <strong>0%</strong> deri 50.000 lek · <strong>13%</strong> mbi (bruto − 35.000) për 50.001–60.000 lek · <strong>13%</strong> mbi (bruto − 30.000) për 60.001+ lek. Tatimi llogaritet mbi pagën bruto. Bazë pensioni = min(bruto, 186.416 lek/muaj).' },
@@ -47,8 +49,8 @@ const pageWebLd = webPageLd({
 <BaseLayout title={tool.title} description={tool.description} jsonLd={[pageWebLd, howToLd, softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
   <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
     <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Pagë' }]} />
-    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Llogaritje Rroge | Bruto Neto &amp; Neto Bruto</h1>
-    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Llogaritje <strong>rroga bruto neto</strong> ose <strong>rroga neto bruto</strong> për Shqipërinë dhe Kosovën — sigurime, tatim dhe kosto punëdhënësi menjëherë. Përditësuar 2026.</p>
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Llogarit Pagën | Bruto Neto &amp; Neto Bruto</h1>
+    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Llogarit pagën <strong>bruto neto</strong> ose <strong>neto bruto</strong> për Shqipërinë dhe Kosovën. Sigurime, tatim dhe kosto punëdhënësi menjëherë. Llogaritje rroge 2026.</p>
 
     <SalaryCalculator client:idle />
 

@@ -1,12 +1,14 @@
 ---
-title: 'Paga Neto dhe Bruto: Diferenca dhe Si Llogariten në Shqipëri 2026'
-description: 'Çfarë është paga bruto dhe neto? Zbuloni si llogariten zbritjet: pensioni 9.5%, shëndetësia 1.7% dhe tatimi mbi të ardhurat. Me shembuj praktikë 2026.'
+title: 'Si Llogarit Bruto Neto dhe Neto Bruto në Shqipëri 2026'
+description: 'Si llogarit pagën bruto neto dhe neto bruto: formula hap pas hapi, zbritjet (pensioni 9.5%, shëndetësia 1.7%, tatimi 0%–23%) dhe shembuj praktikë 2026.'
 pubDate: 2026-04-10
 tags: ['pagë', 'bruto', 'neto', 'tatim', 'sigurime']
 image: '/images/blog/paga-neto-bruto.jpg'
 imageAlt: 'Sheshi Skandërbej në Tiranë, Shqipëri'
 imageCredit: 'Marsel Dajci / Pexels'
 ---
+
+## Si Llogarit Bruto Neto dhe Neto Bruto?
 
 Kur negociojmë pagën me punëdhënësin, shpesh dëgjojmë dy terma: **paga bruto** dhe **paga neto**. Diferenca mes tyre mund të jetë e konsiderueshme (deri 30% të pagës bruto), kështu që është thelbësore t'i kuptoni saktë.
 

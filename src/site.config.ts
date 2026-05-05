@@ -60,11 +60,11 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'kalkulator-pages',
-    title: 'Llogaritje Rroge | Bruto Neto, Neto Bruto | Shqipëri & Kosovë 2026',
+    title: 'Llogarit Pagën | Bruto Neto, Neto Bruto Shqipëri & Kosovë 2026',
     short: 'Kalkulator page',
     nav: 'Paga',
     description:
-      'Llogaritje rroge falas: konverto rroga bruto neto dhe neto bruto për Shqipërinë dhe Kosovën. Llogaritje page me sigurime, tatim dhe kosto punëdhënësi. Përditësuar 2026.',
+      'Llogarit pagën bruto neto dhe neto bruto falas. Llogarit rroga bruto neto me sigurime, tatim dhe kosto punëdhënësi për Shqipërinë dhe Kosovën. Llogaritje rroge 2026.',
     icon: 'landmark',
     category: 'Financa',
   },
