@@ -4,7 +4,6 @@ import Breadcrumbs from '~/components/Breadcrumbs.astro';
 import AdSlot from '~/components/AdSlot.astro';
 import FAQ from '~/components/FAQ.astro';
 import Icon from '~/components/Icon.astro';
-import PensionCalculator from '~/islands/PensionCalculator.tsx';
 import { SITE, TOOLS } from '~/site.config';
 import { softwareAppLd, breadcrumbLd } from '~/lib/seo';
 
@@ -41,7 +40,21 @@ const howToLd = {
     <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Llogaritje Pensioni | Kalkulator Pensioni Shqipëri 2026</h1>
     <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8"><strong>Llogaritje pensioni</strong> online sipas formulës zyrtare të ISSH: pension i hershëm, normal dhe i shtyrë. Fut pagën mesatare dhe vitet e kontributit — merr pensionin mujor menjëherë.</p>
 
-    <PensionCalculator client:idle />
+    <div class="rounded-2xl border border-[var(--color-line)] bg-white p-8 md:p-10 text-center flex flex-col items-center gap-4">
+      <div class="w-16 h-16 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-3xl">
+        🚧
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-[var(--color-ink)] mb-1">Kalkulator në ndërtim</h2>
+        <p class="text-[var(--color-ink-soft)] text-sm max-w-sm mx-auto">
+          Ky kalkulator pensioni është aktualisht në zhvillim e sipër. Do të jetë i disponueshëm së shpejti me llogaritje sipas formulës zyrtare të ISSH.
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700 border border-amber-200">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+        Duke u punuar
+      </span>
+    </div>
 
     <AdSlot slot="3333333333" format="rect" />
 

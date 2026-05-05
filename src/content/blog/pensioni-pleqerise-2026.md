@@ -2,9 +2,11 @@
 title: 'Si Llogaritet Pensioni i Pleqërisë në Shqipëri 2026'
 description: 'Formula zyrtare e ISSH për llogaritjen e pensionit: mosha e daljes, vitet e kontributit, pensioni i hershëm me ulje 0.6%/muaj dhe pensioni i shtyrë me shtesë 0.5%/muaj.'
 pubDate: 2026-04-20
-tags: ['pension', 'ISSH', 'sigurime shoqërore', 'pleqëri']image: '/images/blog/pensioni-pleqerise.jpg'
+tags: ['pension', 'ISSH', 'sigurime shoqërore', 'pleqëri']
+image: '/images/blog/pensioni-pleqerise.jpg'
 imageAlt: 'Burrë i moshuar shqiptar duke u mbështetur në gardh'
-imageCredit: 'Munis Asadov / Pexels'---
+imageCredit: 'Munis Asadov / Pexels'
+---
 
 Pensioni i pleqërisë shqiptar llogaritet me formulë zyrtare të **Institutit të Sigurimeve Shoqërore (ISSH)**. Shumë njerëz nuk e dinë shumën e pritur dhe befasohen kur arrijnë moshën e pensionit. Ky artikull e shpjegon formulën hap pas hapi.
 
