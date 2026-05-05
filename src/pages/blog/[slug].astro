@@ -51,6 +51,25 @@ const blogPostLd = {
     ]} />
 
     <header class="mb-8">
+      {post.data.image && (
+        <figure class="mb-6 rounded-2xl overflow-hidden border border-[var(--color-line)]">
+          <img
+            src={post.data.image}
+            alt={post.data.imageAlt ?? post.data.title}
+            width="1260"
+            height="630"
+            class="w-full object-cover aspect-[2/1]"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          {post.data.imageCredit && (
+            <figcaption class="text-xs text-[var(--color-muted)] px-3 py-1.5 bg-[var(--color-line-soft)]">
+              Foto: {post.data.imageCredit}
+            </figcaption>
+          )}
+        </figure>
+      )}
       {post.data.tags && post.data.tags.length > 0 && (
         <div class="flex flex-wrap gap-2 mb-4">
           {post.data.tags.map((tag) => (

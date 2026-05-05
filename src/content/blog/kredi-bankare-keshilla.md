@@ -3,6 +3,9 @@ title: 'Si të Zgjidhni Kredi Bankare: 5 Gjëra që Duhet të Kontrolloni'
 description: 'Para nënshkrimit të kredisë bankare, kontrolloni: normën e interesit fikse vs variable, NKBT-në reale, afatin optimal, penalitetin e shlyerjes dhe koston e sigurimit.'
 pubDate: 2026-04-28
 tags: ['kredi', 'bankë', 'interes', 'këst', 'financë personale']
+image: '/images/blog/kredi-bankare.jpg'
+imageAlt: 'Pamje ajrore e Tiranës, kryeqyteti i Shqipërisë'
+imageCredit: 'Valter Zhara / Pexels'
 ---
 
 Marrja e një kredie bankare është një nga vendimet financiare më të rëndësishme. Bankat shpesh e bëjnë të vështirë krahasimin me terminologji teknike dhe kosto të fshehura. Ky udhëzues ju tregon **5 gjërat thelbësore** që duhet të kontrolloni para nënshkrimit.

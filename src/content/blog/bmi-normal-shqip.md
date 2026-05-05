@@ -3,6 +3,9 @@ title: 'BMI Normal | Çfarë Tregon Indeksi i Masës Trupore dhe Si Llogaritet'
 description: 'Kuptoni llogaritjen e BMI / IMT: formula pesha÷gjatësia², kategoritë e WHO (nën peshë, normal, mbipeshë, obezitet), pesha ideale dhe kufizimet e indeksit.'
 pubDate: 2026-04-25
 tags: ['BMI', 'IMT', 'shëndet', 'peshë', 'obezitet']
+image: '/images/blog/bmi-normal.jpg'
+imageAlt: 'Dy hikerë në Alpe Valbona, Shqipëri'
+imageCredit: 'Tropojan Eagle / Pexels'
 ---
 
 **BMI** (Body Mass Index) ose **IMT** (Indeksi i Masës Trupore) është matësi standard ndërkombëtar që vlerëson nëse pesha juaj është proporcionale me gjatësinë. Edhe pse ka kufizime, mbetet mjeti më i shpejtë dhe i gjerë për vlerësimin fillestar të peshës trupore.

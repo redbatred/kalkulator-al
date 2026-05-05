@@ -37,26 +37,39 @@ const blogLd = {
       {posts.map((post) => (
         <a
           href={`/blog/${post.id}`}
-          class="block card p-6 hover:shadow-md transition-shadow group"
+          class="block card hover:shadow-md transition-shadow group overflow-hidden"
         >
-          <div class="flex flex-wrap gap-2 mb-3">
-            {post.data.tags?.slice(0, 3).map((tag) => (
-              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--color-line-soft)] text-[var(--color-ink-soft)]">
-                {tag}
-              </span>
-            ))}
-          </div>
-          <h2 class="text-lg font-bold text-[var(--color-ink)] group-hover:text-[var(--color-brand)] transition-colors mb-2 leading-snug">
-            {post.data.title}
-          </h2>
-          <p class="text-[var(--color-ink-soft)] text-sm leading-relaxed mb-3">
-            {post.data.description}
-          </p>
-          <div class="flex items-center justify-between text-xs text-[var(--color-muted)]">
-            <time datetime={post.data.pubDate.toISOString()}>
-              {post.data.pubDate.toLocaleDateString('sq-AL', { year: 'numeric', month: 'long', day: 'numeric' })}
-            </time>
-            <span class="text-[var(--color-brand)] font-semibold group-hover:underline">Lexo →</span>
+          {post.data.image && (
+            <img
+              src={post.data.image}
+              alt={post.data.imageAlt ?? post.data.title}
+              width="800"
+              height="400"
+              class="w-full object-cover aspect-[2/1]"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          <div class="p-6">
+            <div class="flex flex-wrap gap-2 mb-3">
+              {post.data.tags?.slice(0, 3).map((tag) => (
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--color-line-soft)] text-[var(--color-ink-soft)]">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <h2 class="text-lg font-bold text-[var(--color-ink)] group-hover:text-[var(--color-brand)] transition-colors mb-2 leading-snug">
+              {post.data.title}
+            </h2>
+            <p class="text-[var(--color-ink-soft)] text-sm leading-relaxed mb-3">
+              {post.data.description}
+            </p>
+            <div class="flex items-center justify-between text-xs text-[var(--color-muted)]">
+              <time datetime={post.data.pubDate.toISOString()}>
+                {post.data.pubDate.toLocaleDateString('sq-AL', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+              <span class="text-[var(--color-brand)] font-semibold group-hover:underline">Lexo →</span>
+            </div>
           </div>
         </a>
       ))}

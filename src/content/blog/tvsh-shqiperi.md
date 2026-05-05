@@ -3,6 +3,9 @@ title: 'TVSH në Shqipëri 2026: Normat, Llogaritja dhe Si Funksionon'
 description: 'Gjithçka rreth llogaritjes së TVSH-së: norma standarde 20%, norma e reduktuar 6%, si shtohet dhe si hiqet TVSH nga çmimi. Me shembuj dhe formula praktike.'
 pubDate: 2026-04-15
 tags: ['TVSH', 'tatim', 'biznes', 'faturë']
+image: '/images/blog/tvsh-shqiperi.jpg'
+imageAlt: 'Tregu historik i Gjirokastrës, Shqipëri'
+imageCredit: 'salihzkr / Pexels'
 ---
 
 **TVSH** (Tatimi mbi Vlerën e Shtuar) është tatimi më i rëndësishëm indirekt në Shqipëri. Nëse keni biznes, shitni mallra ose shërbime, ose jeni konsumator kurioz, ky artikull ju shpjegon gjithçka.
