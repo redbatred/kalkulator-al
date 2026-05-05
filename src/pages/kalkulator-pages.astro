@@ -27,7 +27,7 @@ const faqs = [
 ];
 const howToLd = {
   '@context': 'https://schema.org', '@type': 'HowTo',
-  name: 'Bruto ne Neto — Si konvertohet paga bruto ne neto Shqipëri & Kosovë 2026',
+  name: 'Bruto ne Neto | Si konvertohet paga bruto ne neto Shqipëri & Kosovë 2026',
   description: 'Llogarit pagën neto nga bruto duke zbritur sigurimet shoqërore dhe tatimin mbi të ardhurat.',
   step: [
     { '@type': 'HowToStep', name: 'Zgjidh shtetin', text: 'Shqipëri ose Kosovë — normat janë të ndryshme.' },
@@ -47,15 +47,15 @@ const pageWebLd = webPageLd({
 <BaseLayout title={tool.title} description={tool.description} jsonLd={[pageWebLd, howToLd, softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
   <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
     <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'Pagë' }]} />
-    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Bruto ne Neto — Kalkulator Page</h1>
-    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Konverto pagën <strong>bruto ne neto</strong> ose <strong>neto ne bruto</strong> menjëherë — Shqipëri &amp; Kosovë. Përditësuar 2026.</p>
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Llogaritje Rroge | Bruto Neto &amp; Neto Bruto</h1>
+    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Llogaritje <strong>rroga bruto neto</strong> ose <strong>rroga neto bruto</strong> për Shqipërinë dhe Kosovën — sigurime, tatim dhe kosto punëdhënësi menjëherë. Përditësuar 2026.</p>
 
     <SalaryCalculator client:idle />
 
     <AdSlot slot="2222222222" format="rect" />
 
     <section class="mt-10 rounded-2xl border border-[var(--color-line)] bg-white p-5 md:p-6">
-      <h2 class="text-xl font-bold mb-4">Si konvertohet paga bruto ne neto — Shqipëri &amp; Kosovë 2026</h2>
+      <h2 class="text-xl font-bold mb-4">Si konvertohet paga bruto ne neto | Shqipëri &amp; Kosovë 2026</h2>
       <div class="prose max-w-none">
         <h3>Tatimi mbi të ardhurat — Shqipëri (2026)</h3>
         <p>Tatimi llogaritet mbi pagën <strong>bruto</strong> (jo mbi bruto minus sigurimet). Normat mujore sipas Ligjit 29/2023:</p>

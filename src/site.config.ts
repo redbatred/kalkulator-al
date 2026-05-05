@@ -50,37 +50,37 @@ export type Tool = {
 export const TOOLS: Tool[] = [
   {
     slug: 'kalkulator-pensioni',
-    title: 'Kalkulator Pensioni — Pensioni i Pleqërisë Shqipëri 2026',
+    title: 'Llogaritje Pensioni | Kalkulator Pensioni Shqipëri 2026',
     short: 'Kalkulator pensioni',
     nav: 'Pension',
     description:
-      'Llogarit pensionin mujor të pleqërisë sipas formulës zyrtare shqiptare: pjesa bazë + pjesa nga fitimet. Parametrat 2026 (ISSH).',
+      'Llogaritje pensioni online: llogarit pensionin mujor të pleqërisë sipas formulës zyrtare shqiptare 2026. Pension i hershëm, normal dhe i shtyrë. Baza ISSH.',
     icon: 'landmark',
     category: 'Financa',
   },
   {
     slug: 'kalkulator-pages',
-    title: 'Bruto ne Neto — Kalkulator Page Shqipëri & Kosovë 2026',
+    title: 'Llogaritje Rroge | Bruto Neto, Neto Bruto | Shqipëri & Kosovë 2026',
     short: 'Kalkulator page',
     nav: 'Paga',
     description:
-      'Konverto pagën bruto ne neto (ose neto ne bruto) falas — kalkulator page për Shqipërinë dhe Kosovën. Shih sigurimet, tatimin dhe koston e punëdhënësit menjëherë. Bruto to neto Albania 2026.',
+      'Llogaritje rroge falas: konverto rroga bruto neto dhe neto bruto për Shqipërinë dhe Kosovën. Llogaritje page me sigurime, tatim dhe kosto punëdhënësi. Përditësuar 2026.',
     icon: 'landmark',
     category: 'Financa',
   },
   {
     slug: 'kalkulator-tvsh',
-    title: 'Kalkulator TVSH — Shto ose Hiq 20% / 6%',
+    title: 'Llogaritje TVSH | Kalkulator TVSH 20% / 6% Shqipëri',
     short: 'Kalkulator TVSH',
     nav: 'TVSH',
     description:
-      'Llogarit TVSH-në (20%, 6%, 0%) për fatura dhe çmime në Shqipëri. Shto TVSH ose hiq TVSH nga një vlerë.',
+      'Llogaritje TVSH falas: shto ose hiq TVSH-në (20%, 6%, 0%) menjëherë. Kalkulator TVSH për fatura, çmime dhe mallra në Shqipëri.',
     icon: 'receipt',
     category: 'Financa',
   },
   {
     slug: 'kalkulator-kredie',
-    title: 'Kalkulator i Kredisë — Kësti Mujor & Tabela e Amortizimit',
+    title: 'Kalkulator Kredie | Kësti Mujor & Tabela e Amortizimit',
     short: 'Kalkulator kredie',
     nav: 'Kredie',
     description:
@@ -90,7 +90,7 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'konvertues-valutash',
-    title: 'Konvertues Valutash — LEK, EUR, USD, GBP, CHF',
+    title: 'Konvertues Valutash | LEK, EUR, USD, GBP, CHF',
     short: 'Konvertues valutash',
     nav: 'Valuta',
     description:
@@ -100,17 +100,17 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'kalkulator-bmi',
-    title: 'Kalkulator BMI — Indeksi i Masës Trupore',
+    title: 'Llogaritje BMI | Kalkulator BMI / IMT Shqip',
     short: 'Kalkulator BMI',
     nav: 'BMI',
     description:
-      'Llogarit indeksin e masës trupore (IMT/BMI) dhe peshën ideale sipas gjatësisë. Falas dhe pa regjistrim.',
+      'Llogaritje BMI (Indeksi i Masës Trupore / IMT) falas: fut gjatësinë dhe peshën, merr BMI-në dhe kategorinë shëndetësore menjëherë. Pesha ideale sipas gjatësisë.',
     icon: 'scale',
     category: 'Shëndet',
   },
   {
     slug: 'festat-zyrtare-2026',
-    title: 'Festat Zyrtare 2026 — Shqipëri & Kosovë',
+    title: 'Festat Zyrtare 2026 | Shqipëri & Kosovë',
     short: 'Festat 2026',
     nav: 'Festat',
     description:

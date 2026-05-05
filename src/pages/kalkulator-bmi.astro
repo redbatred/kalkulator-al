@@ -10,16 +10,19 @@ import { softwareAppLd, breadcrumbLd } from '~/lib/seo';
 
 const tool = TOOLS.find((t) => t.slug === 'kalkulator-bmi')!;
 const faqs = [
-  { q: 'Çfarë është BMI?', a: 'Indeksi i masës trupore = pesha / gjatësia². Vlerëson shpejt nëse pesha është brenda kufijve normalë.' },
-  { q: 'Cili është BMI normal?', a: '18.5–24.9 për të rriturit. Nën 18.5 nën peshë, 25–29.9 mbipeshë, 30+ obezitet.' },
-  { q: 'A vlen për atletë?', a: 'Jo plotësisht. BMI nuk dallon muskujt nga dhjami; atletët mund të kenë BMI të lartë por trup të shëndetshëm.' },
+  { q: 'Çfarë është llogaritja BMI?', a: 'Llogaritja BMI (Indeksi i Masës Trupore ose IMT) është formula: <strong>pesha (kg) ÷ gjatësia² (m)</strong>. P.sh. 70 kg me 175 cm → BMI = 70 ÷ 1.75² = 22.9. Kalkulatori e bën këtë llogaritje automatikisht.' },
+  { q: 'Cili është BMI normal?', a: 'Sipas WHO: <strong>18.5–24.9</strong> = peshë normale. Nën 18.5 = nën peshë · 25–29.9 = mbipeshë · 30–34.9 = obezitet kl. I · 35–39.9 = obezitet kl. II · 40+ = obezitet kl. III.' },
+  { q: 'Si llogaritet pesha ideale?', a: 'Pesha ideale llogaritet si intervali i peshës për BMI 18.5–24.9: <strong>pesha_min = 18.5 × h²</strong> dhe <strong>pesha_max = 24.9 × h²</strong>, ku h është gjatësia në metra. Kalkulatori e tregon këtë automatikisht.' },
+  { q: 'A vlen llogaritja BMI për atletë?', a: 'Jo plotësisht. BMI nuk dallon muskujt nga dhjami. Atletët mund të kenë BMI 26–28 por trup të shëndetshëm. Për vlerësim më të saktë përdor matjen e dhjamit trupor.' },
+  { q: 'A është BMI e njëjtë për burra dhe gra?', a: 'Kufijtë standardë të WHO janë të njëjtë për të dy gjinitë. Megjithatë, gratë në përgjithësi kanë më shumë dhjam trupi se burrat me të njëjtin BMI, ndaj disa mjekë përdorin norma të ndryshme për vlerësime klinike.' },
+  { q: 'Çfarë BMI konsiderohet i rrezikshëm?', a: 'BMI <strong>nën 17.5</strong> mund të tregojë anorexia. BMI <strong>mbi 40</strong> (obezitet kl. III) shoqërohet me rrezik të lartë kardiovaskular, diabet dhe probleme të tjera shëndetësore. Konsultohuni me mjek.' },
 ];
 ---
 <BaseLayout title={tool.title} description={tool.description} jsonLd={[softwareAppLd(tool, { applicationCategory: 'HealthApplication' }), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
   <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
     <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'BMI' }]} />
-    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Kalkulator BMI / IMT</h1>
-    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Indeksi i masës trupore dhe pesha ideale.</p>
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Llogaritje BMI | Kalkulator BMI / IMT Shqip</h1>
+    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8"><strong>Llogaritje BMI</strong> (Indeksi i Masës Trupore): fut gjatësinë dhe peshën, merr BMI-në, kategorinë shëndetësore dhe peshën ideale menjëherë.</p>
 
     <BmiCalculator client:idle />
 

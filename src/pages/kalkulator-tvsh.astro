@@ -10,16 +10,19 @@ import { softwareAppLd, breadcrumbLd } from '~/lib/seo';
 
 const tool = TOOLS.find((t) => t.slug === 'kalkulator-tvsh')!;
 const faqs = [
-  { q: 'Sa është norma e TVSH në Shqipëri?', a: 'Standarde <strong>20%</strong>. Reduktuar <strong>6%</strong> (akomodim turistik). <strong>0%</strong> për eksport.' },
-  { q: 'Si shtohet TVSH-ja te një çmim?', a: 'Çmimi me TVSH = Çmimi pa TVSH × 1.20.' },
-  { q: 'Si hiqet TVSH-ja nga vlera?', a: 'Vlera pa TVSH = Vlera me TVSH ÷ 1.20. Zgjidh "Hiq TVSH".' },
+  { q: 'Si bëhet llogaritja e TVSH-së?', a: 'Llogaritja TVSH: <strong>Çmim me TVSH = Çmim pa TVSH × 1.20</strong>. Për të hequr TVSH-në: <strong>Çmim pa TVSH = Çmim me TVSH ÷ 1.20</strong>. Kalkulatori TVSH e bën këtë menj­ëherë.' },
+  { q: 'Sa është norma e TVSH në Shqipëri 2026?', a: '<strong>20%</strong> — norma standarde për shumicën e mallrave dhe shërbimeve. <strong>6%</strong> — akomodim turistik, libra, ilaçe. <strong>0%</strong> — eksporte dhe disa shërbime ndërkombëtare.' },
+  { q: 'Kur aplikohet TVSH 6%?', a: 'Norma e reduktuar <strong>6%</strong> aplikohet për: akomodim turistik (hotele, bujtina), libra dhe revista, ilaçe dhe pajisje mjekësore të caktuara, dhe disa shërbime të tjera sipas ligjit shqiptar.' },
+  { q: 'A duhet të regjistrohem për TVSH?', a: 'Çdo biznes me qarkullim vjetor mbi <strong>10 milion Lek</strong> është i detyruar të regjistrohet si tatimpagues i TVSH-së. Bizneset nën këtë prag mund të regjistrohen vullnetarisht.' },
+  { q: 'Si hiqet TVSH nga vlera totale?', a: 'Zgjidhni "Hiq TVSH" në kalkulator dhe futni çmimin me TVSH të përfshirë. Formula: <strong>Vlera pa TVSH = Vlera me TVSH ÷ 1.20</strong>. TVSH = Vlera me TVSH − Vlera pa TVSH.' },
+  { q: 'Çfarë është TVSH e zbritshme?', a: 'TVSH e zbritshme është TVSH-ja që biznesi ka paguar për blerjet e veta dhe mund ta zbresë nga TVSH-ja e mbledhur nga klientët. Diferenca derdhet tek Drejtoria e Tatimeve.' },
 ];
 ---
 <BaseLayout title={tool.title} description={tool.description} jsonLd={[softwareAppLd(tool), breadcrumbLd([{name:'Kreu',url:SITE.url},{name:tool.short,url:SITE.url+'/'+tool.slug}])]}>
   <div class="max-w-3xl mx-auto px-4 py-6 md:py-10">
     <Breadcrumbs items={[{ label: 'Kreu', href: '/' }, { label: 'TVSH' }]} />
-    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Kalkulator TVSH</h1>
-    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8">Shto ose hiq TVSH-në (20% / 6% / 0%) menjëherë.</p>
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Llogaritje TVSH | Kalkulator TVSH Shqipëri</h1>
+    <p class="text-[var(--color-ink-soft)] mb-6 md:mb-8"><strong>Llogaritje TVSH</strong> falas: shto ose hiq TVSH-në (20% / 6% / 0%) nga çdo çmim ose faturë. Rezultat i menjëhershëm, pa regjistrim.</p>
 
     <VatCalculator client:idle />
 
