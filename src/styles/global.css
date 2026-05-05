@@ -78,6 +78,86 @@ button, a.btn, [role="button"] { touch-action: manipulation; }
   .result-value { font-size: 3rem; }
 }
 
+/* --- Blog prose content --- */
+.blog-prose {
+  color: var(--color-ink);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+.blog-prose h2 {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-ink);
+}
+.blog-prose h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-ink);
+}
+.blog-prose p {
+  margin-bottom: 1.25rem;
+}
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.blog-prose ul { list-style-type: disc; }
+.blog-prose ol { list-style-type: decimal; }
+.blog-prose li { margin-bottom: 0.4rem; }
+.blog-prose strong { font-weight: 700; }
+.blog-prose a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.blog-prose a:hover { color: var(--color-brand-dark); }
+.blog-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+.blog-prose th {
+  background: var(--color-line-soft);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--color-line);
+}
+.blog-prose td {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-line);
+}
+.blog-prose tr:nth-child(even) td {
+  background: var(--color-surface);
+}
+.blog-prose code {
+  background: var(--color-line-soft);
+  border-radius: 0.3rem;
+  padding: 0.1em 0.45em;
+  font-size: 0.875em;
+  font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+}
+.blog-prose pre {
+  background: var(--color-line-soft);
+  border: 1px solid var(--color-line);
+  border-radius: 0.85rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+.blog-prose pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
 .stat {
   background: var(--color-line-soft);
   border-radius: 0.75rem;
