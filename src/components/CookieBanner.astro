@@ -1,0 +1,104 @@
+---
+// Cookie consent banner — required by AdSense policy & GDPR best practice.
+// Stores choice in localStorage under key 'cookie_consent' ('all' | 'essential').
+// Hidden instantly on subsequent visits; shown with a slide-up animation on first visit.
+---
+<div
+  id="cookie-banner"
+  role="dialog"
+  aria-modal="false"
+  aria-label="Njoftim për cookies"
+  class="
+    fixed bottom-0 inset-x-0 z-50
+    translate-y-full opacity-0
+    transition-all duration-500 ease-out
+    print:hidden
+  "
+>
+  <!-- Backdrop blur strip -->
+  <div class="bg-white/95 backdrop-blur-sm border-t border-gray-200 shadow-[0_-4px_32px_rgba(0,0,0,0.10)]">
+    <div class="max-w-5xl mx-auto px-4 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-4">
+
+      <!-- Icon + text -->
+      <div class="flex items-start gap-3 flex-1 min-w-0">
+        <span class="shrink-0 mt-0.5 text-[var(--color-brand)]">
+          <!-- cookie icon (simple circle + dots, inline SVG) -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/>
+            <path d="M8.5 8.5v.01"/>
+            <path d="M16 15.5v.01"/>
+            <path d="M12 12v.01"/>
+          </svg>
+        </span>
+        <p class="text-sm text-gray-700 leading-relaxed">
+          <strong class="font-semibold text-gray-900">Kalkulator.al</strong> përdor cookies dhe teknologji të ngjashme për analizë dhe reklama relevante (Google Analytics, Google AdSense).
+          <a href="/privatesia" class="underline text-[var(--color-brand)] hover:opacity-80 ml-1 whitespace-nowrap">Mëso më shumë</a>
+        </p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex gap-2 shrink-0">
+        <button
+          id="cookie-decline"
+          type="button"
+          class="
+            px-4 py-2 rounded-xl text-sm font-medium
+            border border-gray-300 text-gray-600
+            hover:bg-gray-100 active:bg-gray-200
+            transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400
+          "
+        >
+          Vetëm domosdoshmëria
+        </button>
+        <button
+          id="cookie-accept"
+          type="button"
+          class="
+            px-5 py-2 rounded-xl text-sm font-semibold
+            bg-[var(--color-brand)] text-white
+            hover:opacity-90 active:opacity-80
+            transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]
+          "
+        >
+          Pranoj të gjitha
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const STORAGE_KEY = 'cookie_consent';
+    const banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+
+    // Already consented — stay hidden
+    if (localStorage.getItem(STORAGE_KEY)) return;
+
+    // Slide banner up after a short delay so it doesn't flash on load
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        banner.classList.remove('translate-y-full', 'opacity-0');
+      }, 800);
+    });
+
+    function dismiss(choice) {
+      localStorage.setItem(STORAGE_KEY, choice);
+      banner.classList.add('translate-y-full', 'opacity-0');
+      // Remove from DOM after animation
+      setTimeout(() => banner.remove(), 600);
+
+      // If declined: disable GA collection going forward (best-effort)
+      if (choice === 'essential') {
+        try {
+          window['ga-disable-G-CDJC8JPYSB'] = true;
+        } catch (_) {}
+      }
+    }
+
+    document.getElementById('cookie-accept')?.addEventListener('click', () => dismiss('all'));
+    document.getElementById('cookie-decline')?.addEventListener('click', () => dismiss('essential'));
+  })();
+</script>

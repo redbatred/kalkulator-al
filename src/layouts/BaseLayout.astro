@@ -3,6 +3,7 @@ import '~/styles/global.css';
 import { SITE } from '~/site.config';
 import Header from '~/components/Header.astro';
 import Footer from '~/components/Footer.astro';
+import CookieBanner from '~/components/CookieBanner.astro';
 import Analytics from '@vercel/analytics/astro';
 
 interface Props {
@@ -57,7 +58,9 @@ const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta name="google-site-verification" content="SwaCxBcGEQGrvQzgTPREbDKXJ8C3Xd3Dtd5tfYa05Bo" />
+    <!-- AdSense: script always loads for site verification & auto-ads; meta always present for account linking -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3967553861081429" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-3967553861081429" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.author} />
@@ -90,19 +93,6 @@ const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="preconnect" href="https://flagcdn.com" crossorigin />
     {SITE.adsense.enabled && <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />}
     <link rel="dns-prefetch" href="https://api.exchangerate.host" />
-
-    <!-- AdSense loader (via Partytown so it never blocks main thread) -->
-    {SITE.adsense.enabled && (
-      <>
-        <script
-          type="text/partytown"
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense.client}`}
-          crossorigin="anonymous"
-        />
-        <meta name="google-adsense-account" content={SITE.adsense.client} />
-      </>
-    )}
 
     <!-- Structured data: WebSite + Organization (Google uses Organization.logo for SERP icon) -->
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -139,6 +129,7 @@ const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <slot />
     </main>
     <Footer />
+    <CookieBanner />
     <Analytics />
   </body>
 </html>
