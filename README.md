@@ -2,7 +2,7 @@
   <img src="docs/media/home.jpg" alt="Kalkulator.al home page listing the calculators" width="900">
 </p>
 
-# kalkulator-al
+# Kalkulator.al
 
 Albanian-language online calculators for Albania and Kosovo: net and gross salary, VAT, loan payments, pensions, BMI and currency conversion, plus a public-holiday calendar and a small blog. It is a static Astro site: pages are rendered to plain HTML at build time, and only the calculators ship JavaScript, as small Preact islands. The live site is at [kalkulator.al](https://kalkulator.al).
 
@@ -50,6 +50,6 @@ npm run preview   # serve the build
 
 [kalkulator.al](https://kalkulator.al)
 
-## License
+## Licence
 
-Copyright © 2026 Redjon Mezani. All rights reserved. The source is published so it can be read and evaluated; no licence to use, copy, modify or distribute it is granted.
+Copyright © 2026 Redjon Mezani. All rights reserved. The source is published so it can be read and evaluated; no licence to use, copy, modify or distribute it is granted. See [LICENSE](LICENSE).
