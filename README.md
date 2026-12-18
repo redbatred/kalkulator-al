@@ -1,71 +1,55 @@
-# Kalkulator.al — Albanian online calculators (Astro + SEO + AdSense)
+<p align="center">
+  <img src="docs/media/home.jpg" alt="Kalkulator.al home page listing the calculators" width="900">
+</p>
 
-Static, zero-backend website targeting the Albanian-speaking market with high-intent calculator pages. Built with **Astro 5**, **Tailwind v4**, and **Preact** (only as interactive islands).
+# kalkulator-al
 
-## Why this niche
+Albanian-language online calculators for Albania and Kosovo: net and gross salary, VAT, loan payments, pensions, BMI and currency conversion, plus a public-holiday calendar and a small blog. It is a static Astro site: pages are rendered to plain HTML at build time, and only the calculators ship JavaScript, as small Preact islands. The live site is at [kalkulator.al](https://kalkulator.al).
 
-Albanian-speaking audience: ~6–8M (Albania, Kosovo, N. Macedonia/Montenegro, diaspora). Albanian-language calculator/utility queries are evergreen, low-competition, and have **high AdSense CPC** (financial intent).
+![Loan calculator showing a monthly payment](docs/media/kalkulator-kredie.jpg)
 
-Core pages built:
+## Features
 
-| URL | Target queries |
-|---|---|
-| `/kalkulator-pages` | "kalkulator pages", "paga neto bruto Shqipëri", "kalkulator pagash Kosovë" |
-| `/kalkulator-tvsh` | "kalkulator TVSH", "TVSH 20%", "shto/hiq TVSH" |
-| `/kalkulator-kredie` | "kalkulator kredie", "kësti mujor", "tabela e amortizimit" |
-| `/konvertues-valutash` | "lek euro", "kurs këmbimi", "konvertues valutash" |
-| `/kalkulator-bmi` | "kalkulator BMI", "indeksi i masës trupore" |
-| `/festat-zyrtare-2026` | "festat zyrtare 2026", "pushimet 2026 Shqipëri" |
+- **Salary:** gross to net and net to gross for Albania and Kosovo, with the contributions and tax shown line by line. The last inputs are remembered in the browser.
+- **Pension:** monthly old-age pension for normal, early and deferred retirement.
+- **VAT:** add or remove VAT at 20%, 6% or 0%.
+- **Loans:** monthly payment, total interest and a full amortization table, in lek or euro.
+- **Currency:** converts between ALL, EUR, USD, GBP, CHF, TRY, MKD and RSD using a public rates feed, with a fallback endpoint if the first one fails.
+- **BMI:** body mass index, category and the ideal weight range for a given height.
+- **Holidays:** the 2026 public holidays for Albania and Kosovo.
+- **Blog:** five Markdown articles that link into the calculators.
+- **Sharing:** every calculator can copy its result, share it or print it as a PDF.
 
-## SEO stack (built-in)
+## Stack
 
-- ✅ Pure static HTML (Astro SSG)
-- ✅ Per-page `<title>`, meta description, canonical, OG, Twitter
-- ✅ JSON-LD: `WebSite`, `Organization`, `BreadcrumbList`, `FAQPage`, `HowTo`, `ItemList`
-- ✅ Auto sitemap (`/sitemap-index.xml`) + `robots.txt`
-- ✅ Albanian `lang="sq"` + `og:locale="sq_AL"` + `hreflang`
-- ✅ Inline critical CSS, prefetch on viewport, font preconnect
-- ✅ AdSense loaded via **Partytown** (web worker) → won't block Core Web Vitals
-- ✅ Fixed-height ad slots → zero CLS
-- ✅ Mobile-first responsive design
+- [Astro](https://astro.build) 5 with static output
+- [Preact](https://preactjs.com) for the interactive islands
+- Tailwind CSS 4
+- TypeScript
+- `@astrojs/sitemap` and `@astrojs/partytown`; Vercel Analytics
+
+## How it's built
+
+- Every route is one `.astro` file under `src/pages/`. The tool list, site metadata and keywords live in a single place, `src/site.config.ts`, and the header and the home page read from it.
+- `src/layouts/BaseLayout.astro` owns the document head: title, description, canonical URL, Open Graph and Twitter tags, `lang="sq"` and JSON-LD. `src/lib/seo.ts` builds the JSON-LD for each page (website, software application, breadcrumbs, web page), and the FAQ component adds FAQ markup.
+- The calculators are Preact components in `src/islands/`, hydrated only on the pages that use them. The arithmetic runs in the browser, so there is no backend.
+- Third-party scripts such as analytics and ads are loaded through Partytown in a web worker so they stay off the main thread. Ad slots have fixed heights to avoid layout shift.
+- A cookie banner stores the visitor's choice in `localStorage`.
+- Blog posts are a content collection in `src/content/blog/` with a typed schema.
 
 ## Run locally
 
 ```bash
 npm install
-npm run dev          # http://localhost:4321
-npm run build        # static output → ./dist
-npm run preview
+npm run dev       # http://localhost:4321
+npm run build     # static output in ./dist
+npm run preview   # serve the build
 ```
 
-## Going live
+## Live
 
-1. Buy `kalkulator.al` (or another `.al` domain).
-2. Update `site` in `astro.config.mjs` and `SITE.url` in `src/site.config.ts`.
-3. Deploy `dist/` to **Cloudflare Pages**, **Netlify**, or **Vercel** (all free).
-4. Verify in **Google Search Console**, submit sitemap.
-5. Apply to **Google AdSense**. After approval:
-   - Set `SITE.adsense.client = 'ca-pub-XXXXXXXXXXXXXXXX'`
-   - Set `SITE.adsense.enabled = true`
-   - Replace `slot="..."` placeholders in pages with your real ad slot IDs.
-6. (Optional) Set `SITE.ga.id = 'G-XXXXXXXXXX'` for Google Analytics.
+[kalkulator.al](https://kalkulator.al)
 
-## Growth playbook
+## License
 
-1. **Backlink seed**: post in Albanian Reddit (r/albania, r/kosovo), Facebook groups for accountants ("kontabilistë"), forums.
-2. **Add 1 new tool every 2 weeks**: `kalkulator-pensioni`, `kalkulator-kohezgjatjes`, `targat-makinave`, `emrat-e-dites`, `kalkulator-orari-pune`.
-3. **Long-tail content**: a `/blog` collection with articles like "Si llogaritet paga neto në 2026" — links into calculator pages.
-4. **Schema.org Calculator**: every tool page already has `HowTo`/`FAQ` JSON-LD → eligible for rich results.
-5. **Update the `festat-zyrtare-YYYY` page yearly** — it captures massive seasonal traffic in Dec–Jan.
-
-## File map
-
-```
-astro.config.mjs              # Astro + sitemap + Preact + Partytown + Tailwind
-src/site.config.ts            # All site metadata + tool list (one source of truth)
-src/layouts/BaseLayout.astro  # SEO head, JSON-LD, AdSense bootstrap
-src/components/               # Header, Footer, AdSlot, FAQ, Breadcrumbs, ToolCard
-src/islands/                  # Preact calculators (hydrated on demand)
-src/pages/                    # One .astro file per route
-public/                       # robots.txt, favicon, OG image
-```
+Copyright © 2026 Redjon Mezani. All rights reserved. The source is published so it can be read and evaluated; no licence to use, copy, modify or distribute it is granted.
